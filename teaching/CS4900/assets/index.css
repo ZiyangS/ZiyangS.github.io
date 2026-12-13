@@ -1,0 +1,19 @@
+/* Use the AI 4010 course layout. The two course actions share one line. */
+.tools{position:relative;margin-top:6px}
+.tools summary{min-height:43px}
+.interactive{position:absolute;right:2px;top:0;display:flex;gap:10px;align-items:center;min-height:43px;color:var(--green)}
+.interactive:hover,.staff a:hover{text-decoration:underline;text-underline-offset:4px}
+.interactive span{font-size:22px}
+.policies a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+.staff{display:flex;gap:12px 28px;flex-wrap:wrap;padding-block:16px;font-size:17px;color:var(--green);border-bottom:1px solid var(--rule)}
+@media(max-width:550px){.tools summary,.interactive{font-size:18px;gap:9px}.tools summary span{font-size:15px}}
+@media(max-width:435px){.interactive{position:static;min-height:34px;width:fit-content}.tools summary{min-height:36px}}
+li.module{padding:28px 8px 10px;border-bottom:1.5px solid var(--green)}
+.module h2{margin:0;color:var(--deep);font-size:clamp(21px,2vw,26px);font-weight:400;letter-spacing:-.015em}
+ol{counter-reset:part}
+.module h2:before{counter-increment:part;content:counter(part,upper-roman) "  ·  ";font-variant:small-caps;font-size:.76em;letter-spacing:.04em}
+.policies .book + .book{margin-top:10px}
+.policies .book span{display:block;font-size:16px;color:var(--muted);margin-top:2px;line-height:1.26}
+.policies .book i{line-height:1.3}
+.policies dl:not(.grades){row-gap:9px}
+@media(max-width:930px){.policies{grid-template-columns:1fr}}

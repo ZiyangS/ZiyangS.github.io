@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checking AI-Generated Medical Summaries · CS 4900/5900 | Ziyang Song</title>
+<link rel="icon" href="../assets/monogram.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/courses.css"><link rel="stylesheet" href="../assets/case.css"></head>
+<body><main class="detail" data-case="summary"><header><div><a class="back" href="../case.html">← All cases</a><h1>Checking AI-Generated Medical Summaries</h1><p class="meta"><strong class="code">CS 4900/5900</strong><span>Case 4 · Fictional example</span></p></div>
+<img src="../assets/ohio.png" alt="Ohio University" width="106"></header>
+<article><p class="story">An AI assistant drafts two notes for a student to check. One describes Maya’s blood test. The other summarizes two drug studies. The first study identifies a protein the drug binds to. The second links the protein to a disease.</p>
+<p class="try">Move the time to 5:00 PM. Then remove the second study. Watch which note changes each time.</p>
+<form id="controls"><label>Time of writing<select id="clock"><option value="10">10:00 AM</option><option value="13">1:00 PM</option><option value="14" selected>2:00 PM</option><option value="17">5:00 PM</option><option value="18">6:00 PM</option></select></label><label>Second study<select id="source"><option value="ok" selected>Available</option><option value="absent">Missing</option><option value="old">Replaced by a newer study</option><option value="late">Search timed out</option></select></label><button type="reset">Reset</button></form>
+<div class="notes" aria-live="polite" aria-atomic="true">
+<section><h2>Maya’s medical record</h2><p id="visit"></p><p class="source" id="chartSource"></p></section>
+<section><h2>Research findings</h2><p id="research"></p><p class="source" id="studySource"></p></section>
+</div>
+<div class="answer"><h2>Can we write “Maya has this disease”?</h2><p>No. The studies describe a link between a protein and a disease. Neither study examined Maya.</p></div></article>
+<details class="slides-links"><summary>Related slides</summary><nav aria-label="Related slides"><a href="../lectures/L05.html#/5">Lecture 5 · Checking retrieved passages</a> <a href="../lectures/L08.html#/41">Lecture 8 · Comparing different types of evidence</a></nav></details>
+</main><script src="../assets/case.js"></script></body></html>

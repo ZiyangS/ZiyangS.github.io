@@ -1,0 +1,14 @@
+/* Scoped to part IV. Give the data and question room on the same screen. */
+.reveal .box .setting{display:flex;gap:6px;align-items:center}
+.reveal .box .setting+.setting{padding-left:18px;border-left:1.5px solid #97b6aa}
+.reveal .box .setting button{font-size:22px;padding:8px 12px}
+.reveal .sub{line-height:1.16;text-wrap:pretty}
+.reveal .box.diagram{top:166px;gap:10px}
+.reveal .box.diagram svg{height:287px}
+.reveal .box.diagram .call{font-size:25px}
+.reveal .box .scene-caption{font-size:25px;min-height:94px}
+.reveal .box .outcome{min-height:288px}
+.reveal .box.wrapup .reading{gap:6px 18px}
+.reveal .box.wrapup{gap:12px}
+.reveal .box.wrapup p{font-size:26px}
+.reveal .box.wrapup .tag{margin-bottom:8px}

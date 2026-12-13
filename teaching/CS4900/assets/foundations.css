@@ -1,0 +1,41 @@
+/* Reading layouts for the Ohio teaching template. */
+.reveal .sub{font-size:25px;line-height:1.15;text-wrap:balance;right:103px}
+.reveal .box.teach{gap:24px;justify-content:flex-start;top:170px;padding-top:14px}
+.reveal .teach strong,.reveal .teach h3{font-weight:bold;color:#004d39}
+.reveal .teach h3{font-size:30px;margin:0 0 16px}
+.reveal .teach .ideas,.reveal .teach .road{display:grid;grid-template-columns:1fr;margin:0;padding:0;text-align:left;gap:19px;list-style:none}
+.reveal .teach .ideas li{padding-left:29px;position:relative;text-wrap:pretty;font-size:30px;line-height:1.29;margin:0}
+.reveal .teach .ideas li:before{content:"•";position:absolute;left:1px;color:var(--g)}
+.reveal .teach .road li{display:flex;align-items:baseline;gap:35px;margin:0;font-size:33px;line-height:1.4;color:var(--sl)}
+.reveal .teach .road li span{width:60px;font-size:33px;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.reveal .teach .road .here{color:var(--d);font-weight:bold}
+.reveal .teach .road .here span{border-bottom:3px solid var(--g)}
+.reveal .teach .call{font-size:27px;line-height:1.25;padding:14px 20px;text-wrap:pretty}
+.reveal .teach .equations{display:grid;gap:15px;justify-items:center;padding:12px 0;color:var(--d)}
+.reveal .teach math{font:normal 34px math,serif;display:block;math-style:normal;margin:0;text-align:center}
+.reveal .teach th,.reveal .teach td{padding:10px 14px}
+.reveal .box.chalk{gap:16px;top:162px;padding:0}
+.reveal .box.chalk svg{height:254px;overflow:hidden}
+.reveal .box.chalk p{font-size:28px;line-height:1.18}
+.reveal .box.chalk .call{font-size:26px;padding:13px 20px}
+.reveal .box.compare.teach .outcome{padding-top:18px;min-height:275px}
+.reveal .box.compare.teach h3{margin:0}
+.reveal .box.compare.teach .outcome p{font-size:30px}
+.reveal .box.scene .scene-caption{font-size:25px;min-height:98px}
+.reveal .box.wrapup{gap:15px}
+.reveal .box.wrapup p{font-size:26px}
+.reveal .box.wrapup .reading{font-size:21px;gap:6px 17px}
+.reveal .lesson-probe .plot p{font-size:25px}
+.reveal .box.teach .reading{font-size:26px;padding-top:9px}
+/* A lecture ends with the two takeaways, then one page of linked sources. */
+.reveal .box.wrapup .tag{font-size:18px}
+.reveal .box.wrapup .pair p{font-size:29px;line-height:1.33;text-wrap:pretty}
+.reveal .box.sources{justify-content:center;top:157px;bottom:74px}
+.reveal .reading-list{display:grid;grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;grid-template-columns:1fr;column-gap:50px;list-style:none;counter-reset:reading;margin:0;padding:0;line-height:1.22;font-size:26px}
+.reveal .reading-list.two{grid-template-columns:repeat(2,minmax(0,1fr));font-size:23px}
+.reveal .reading-list li{display:flex;gap:16px;align-items:baseline;padding:10px 4px;border-top:1px solid var(--line);counter-increment:reading;margin:0}
+.reveal .reading-list.two li{padding:10px 0}
+.reveal .reading-list li::before{content:counter(reading);color:var(--sl);font-size:.81em;font-variant-numeric:lining-nums tabular-nums;min-width:1.3em;text-align:right}
+.reveal .reading-list a{color:var(--d);text-wrap:pretty}
+.reveal .reading-list a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.reveal .sources+.ref a{color:var(--g);font-size:20px}

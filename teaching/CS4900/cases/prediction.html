@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Predicting Chart Review Requests · CS 4900/5900 | Ziyang Song</title>
+<link rel="icon" href="../assets/monogram.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/courses.css"><link rel="stylesheet" href="../assets/case.css"></head>
+<body><main class="detail" data-case="prediction"><header><div><a class="back" href="../case.html">← All cases</a><h1>Predicting Chart Review Requests</h1><p class="meta"><strong class="code">CS 4900/5900</strong><span>Case 2 · Fictional example</span></p></div>
+<img src="../assets/ohio.png" alt="Ohio University" width="106"></header>
+<article><p class="story">Maya arrives at 8:00 AM. A nurse takes blood at 1:00 PM. The lab posts the result at 5:00 PM. How likely is it that someone will ask a doctor to review Maya’s medical record in the next 24 hours?</p>
+<p class="try">Change the time from 1:00 PM to 5:00 PM. What new information does the model have?</p>
+<form id="controls"><label>Time of prediction<select id="clock"><option value="10">10:00 AM</option><option value="13">1:00 PM</option><option value="14" selected>2:00 PM</option><option value="17">5:00 PM</option><option value="18">6:00 PM</option></select></label><button type="reset">Reset</button></form>
+<div role="status" aria-atomic="true" class="answer">
+<h2 id="estimate"></h2><p id="window"></p></div>
+<h2>What the model knows</h2>
+<p id="inputs"></p>
+<p>The model uses two facts. Has the nurse recorded the blood draw? Has the lab posted the result? The test value itself plays no part. The numbers are made up for this example.</p>
+<details><summary>How the model calculates the percentage</summary>
+<p>Start with −2. Add 0.6 if the nurse has recorded the blood draw. Add 1.2 if the lab has posted the result.</p>
+<p id="calculation" class="math"></p>
+<p>The model converts the total to a percentage. First change the sign of the total. The function exp raises the number <em>e</em> (about 2.718) to that power. Add 1 to this number, then divide 100 by the sum.</p>
+<p id="conversion" class="math"></p></details></article>
+<details class="slides-links"><summary>Related slides</summary><nav aria-label="Related slides"><a href="../lectures/L01.html#/34">Lecture 1 · Comparing predictions</a></nav></details>
+</main><script src="../assets/case.js"></script></body></html>

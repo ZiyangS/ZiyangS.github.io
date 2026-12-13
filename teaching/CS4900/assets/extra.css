@@ -1,0 +1,5 @@
+article{padding:20px 0;border-bottom:1px solid var(--rule)}
+.intro article p{font-size:clamp(20px,2vw,28px);line-height:1.45}
+footer{padding-top:24px;justify-content:space-between;flex-wrap:wrap}
+a{color:var(--green)}
+a:hover{text-decoration:underline}

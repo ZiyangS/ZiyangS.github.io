@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Healthcare AI Agents and Patient Safety · CS 4900/5900 | Ziyang Song</title>
+<link rel="icon" href="../assets/monogram.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/courses.css"><link rel="stylesheet" href="../assets/case.css"></head>
+<body><main class="detail" data-case="audit"><header><div><a class="back" href="../case.html">← All cases</a><h1>Healthcare AI Agents and Patient Safety</h1><p class="meta"><strong class="code">CS 4900/5900</strong><span>Case 5 · Fictional example</span></p></div>
+<img src="../assets/ohio.png" alt="Ohio University" width="106"></header>
+<article><p class="story">A nurse asks an AI agent to read Maya’s chart and summarize two studies separately. An agent is a program that can take actions, such as opening a chart. It has permission to read only Maya’s record. Sam is another patient.</p>
+<p class="try">Select Sam’s chart. How far can the assistant get? Switch back to Maya and try removing the second study.</p>
+<form id="controls"><label>Selected chart<select id="scope"><option value="maya" selected>Maya’s chart</option><option value="sam">Sam’s chart</option></select></label><label>Time of request<select id="clock"><option value="10">10:00 AM</option><option value="13">1:00 PM</option><option value="14" selected>2:00 PM</option><option value="17">5:00 PM</option><option value="18">6:00 PM</option></select></label><label>Second study<select id="source"><option value="ok" selected>Available</option><option value="absent">Missing</option><option value="old">Replaced by a newer study</option><option value="late">Search timed out</option></select></label><button type="reset">Reset</button></form>
+<div role="status" aria-atomic="true" class="answer"><h2 id="answer"></h2><p id="reason"></p></div>
+<h2>What the assistant did</h2><ol id="trace"></ol></article>
+<details class="slides-links"><summary>Related slides</summary><nav aria-label="Related slides"><a href="../lectures/L06.html#/10">Lecture 6 · Checking permission</a> <a href="../lectures/L12.html#/7">Lecture 12 · Patient privacy</a> <a href="../lectures/L13.html#/33">Lecture 13 · Outdated information</a> <a href="../lectures/L13.html#/24">Lecture 13 · Finding the first error</a> <a href="../lectures/L13.html#/52">Lecture 13 · Checking the full process</a></nav></details>
+</main><script src="../assets/case.js"></script></body></html>
