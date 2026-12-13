@@ -1,198 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <!-- Meta Information -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="author" content="Ziyang Song">
-    <meta name="description" content="Personal website of Ziyang Song, Assistant Professor of EECS at Ohio University.">
-    <meta name="keywords" content="Ziyang Song, Ohio University, AI for Health">
-
-    <!-- Title & Icon -->
-    <title>Ziyang Song</title>
-    <link rel="icon" type="image/x-icon" href="images/mcgill-university-logo-small.png">
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.0/dist/css/bootstrap.min.css" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Ziyang Song">
+  <meta name="description" content="AI for health research by Ziyang Song, Assistant Professor of Electrical Engineering and Computer Science at Ohio University.">
+  <meta name="keywords" content="Ziyang Song, Ohio University, AI for Health, Machine Learning">
+  <title>Ziyang Song | Ohio University</title>
+  <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
-
 <body>
-    <style>
-        :root{
-            --sidebar-width: 320px;  /* 固定 sidebar 宽度（桌面端） */
-            --avatar-max: 260px;     /* 固定头像最大宽度（视觉大小） */
-        }
-
-        body {
-            font-family: 'Roboto', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-        }
-
-        .heading {
-            word-wrap: break-word;
-            font-family: 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-            font-size: 32px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            white-space: nowrap;
-        }
-
-        .info-text {
-            margin-bottom: 10px;
-        }
-
-        .university-color {
-            color: #990000;
-        }
-
-        .link-list a {
-            margin-right: 5px;
-        }
-
-        .content-spacing {
-            margin-top: 30px;
-        }
-
-        .headshot {
-            width: 100%;
-            max-width: var(--avatar-max);
-            height: auto;
-            display: block;
-            margin: 0 auto;
-        }
-
-        @media (min-width: 768px){
-            .sidebar-col{
-                flex: 0 0 var(--sidebar-width) !important;
-                max-width: var(--sidebar-width) !important;
-            }
-            .main-col{
-                flex: 1 1 auto !important;
-                max-width: calc(100% - var(--sidebar-width)) !important;
-            }
-            .link-list{
-                white-space: nowrap;
-            }
-        }
-
-        a {
-            color: #2B5597;
-        }
-    </style>
-
-    <!-- Navigation -->
-    <div id="navbar"></div>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            fetch('navbar.html')
-            .then(response => response.text())
-            .then(content => {
-                document.getElementById('navbar').innerHTML = content;
-            });
-        });
-    </script>
-
-    <div class="container">
-        <!-- Contact Info on the Sidebar -->
-        <div class="row">
-            <div class="col-md-3 col-xs-12 content-spacing">
-                <div class="heading">Ziyang Song</div>
-                <div class="row">
-                    <div class="col-md-10 col-xs-4">
-                        <img class="img-fluid headshot" src="images/Ziyang_Song_Photo.png" alt="Avatar of Ziyiang Song">
-                    </div>
-                </div>
-                <div class="info-text">
-                    <i>Assistant Professor</i><br>
-                    <a href="https://www.ohio.edu/engineering/eecs/"> School of Electrical Engineering and Computer Science (EECS) </a><br>
-                    <p class="university-color">Ohio University</p>
-                    Athens, Ohio, United States<br>
-                    <b>Email</b>: <span id="email-placeholder"></span>
-                    <script>
-                    document.addEventListener('DOMContentLoaded', function() {
-                        var emailUser = 'ziyangs';
-                        var emailHost = 'ohio.edu';
-                        var emailElement = document.getElementById('email-placeholder');
-                        emailElement.innerHTML = '<a href="mailto:' + emailUser + '@' + emailHost + '">' + emailUser + '@' + emailHost + '</a>';
-                    });
-                    </script>
-                </div>
-                <div class="link-list">
-                    <a href="https://scholar.google.ca/citations?user=fptMer8AAAAJ&hl=en">Google Scholar</a> |
-<!--                     <a href="files/bio.txt">Short Bio</a> |-->
-                    <a href="https://www.linkedin.com/in/ziyang-song-145ba4170/">LinkedIn</a> |
-                    <a href="https://www.xiaohongshu.com/user/profile/6165c75c0000000002020511">Xiaohongshu</a>
-<!--                     <span title="Combined followers across all platforms" style="color:#990000;">
-                        <i class="fas fa-users"></i> 250k+ followers in total
-                    </span> -->
-                </div>
-            </div>
-
-            <!-- Entries Column -->
-            <div class="col-md-9 col-xs-12 content-spacing">
-                <div class="col">
-
-
-                        <p><strong style="color:#990000">Biography</strong>. <span id="bio-content"></span></p>
-
-                        <script>
-                            fetch('files/bio.txt')
-                                .then(response => response.text())
-                                .then(text => {
-                                    document.getElementById('bio-content').textContent = text;
-                                })
-                                .catch(error => {
-                                    console.error('Error loading biography:', error);
-                                    document.getElementById('bio-content').textContent = 'Biography content could not be loaded.';
-                                });
-                        </script>
-
-                    <!-- Research directions -->
-                        <section aria-labelledby="research-directions">
-                          <p id="research-directions" style="margin-bottom:0;">
-                            <strong style="color:#990000;">Research Directions.</strong>
-                            My research focuses on <strong>AI for health</strong>, with the goal of developing trustworthy and translational AI
-                            to address biomedical challenges.
-                          </p>
-                          <ol style="margin-top:0.5rem; padding-left: 1.2rem;">
-                            <li>
-                              <strong>Trustworthy LLMs in Healthcare:</strong>
-                              I develop methods to improve explainability, uncertainty quantification, and risk control
-                              for biomedical LLMs and multi-agent clinical systems.
-                            </li>
-                            <li>
-                              <strong>Foundation Models for Longitudinal Health Data:</strong>
-                              I design foundation models for irregular and longitudinal healthcare data, including
-                              electronic medical records, laboratory measurements, and biosignals.
-                            </li>
-                            <li>
-                              <strong>Interpretable AI for Population Health:</strong>
-                              I develop probabilistic models and scalable statistical inference methods to learn
-                              interpretable representations from electronic health records and genotype data,
-                              supporting phenotyping, incidence prediction, and gene discovery.
-                            </li>
-                            <li>
-                              <strong>Generative AI for Biology:</strong>
-                              I develop foundation models for irregular single-cell RNA-seq time-series data and study
-                              domain adaptation methods that leverage unlabeled data.
-                            </li>
-                          </ol>
-                        </section>
-
-
-<!--                        <p><strong style="color:#990000;">Lab Openings</strong>. We are warmly welcoming new members to the <a href="lab.html">MAIL Lab</a>!</p>-->
-                        <p><strong style="color:#990000;">Lab Opening.</strong>
-                            I am not currently recruiting Ph.D. students.
+<header id="navbar"></header>
+<div class="wrap layout home">
+  <aside class="profile" aria-label="Profile">
+    <div class="profile-name">Ziyang Song</div>
+    <img class="portrait" src="images/Ziyang_Song_Photo.png" alt="Ziyang Song" width="254" height="288">
+    <div class="profile-info">
+      <div class="position">Assistant Professor</div>
+      <a class="school" href="https://www.ohio.edu/engineering/eecs/">School of Electrical Engineering and Computer Science (EECS)</a>
+      <div class="affiliation">Ohio University</div>
+    </div>
+    <div class="contact">Athens, Ohio, United States<br>
+      <b>Email</b> <a id="email-placeholder"></a>
+    </div>
+    <div class="social">
+      <a href="https://scholar.google.ca/citations?user=fptMer8AAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/ziyang-song-145ba4170/">LinkedIn</a>
+      <a href="https://www.xiaohongshu.com/user/profile/6165c75c0000000002020511">Xiaohongshu</a>
+    </div>
+  </aside>
+  <main>
+        <p><strong class="emphasis">Biography</strong>. <span id="bio-content">Dr. Ziyang Song joined Ohio University as an Assistant Professor of Electrical Engineering and Computer Science (EECS).
+He earned his Ph.D. in Computer Science at McGill University, supervised by Prof. Yue Li (https://www.cs.mcgill.ca/~yueli/).
+His research centers on AI for health, with a focus on large language models (LLMs), agentic systems, generative AI, and probabilistic modeling.
+His long-term vision is to develop trustworthy and translational AI to address biomedical challenges involving electronic health records (EHRs), biosignals, and biological data.</span></p>
+    <!-- Research directions -->
+        <section aria-labelledby="research-directions">
+          <p id="research-directions" style="margin-bottom:0;">
+            <strong class="emphasis">Research Directions.</strong>
+            My research focuses on <strong>AI for health</strong>, with the goal of developing trustworthy and translational AI
+            to address biomedical challenges.
+          </p>
+          <ol style="margin-top:0.5rem; padding-left: 1.2rem;">
+            <li>
+              <strong>Trustworthy LLMs in Healthcare:</strong>
+              I develop methods to improve explainability, uncertainty quantification, and risk control
+              for biomedical LLMs and multi-agent clinical systems.
+            </li>
+            <li>
+              <strong>Foundation Models for Longitudinal Health Data:</strong>
+              I design foundation models for irregular and longitudinal healthcare data, including
+              electronic medical records, laboratory measurements, and biosignals.
+            </li>
+            <li>
+              <strong>Interpretable AI for Population Health:</strong>
+              I develop probabilistic models and scalable statistical inference methods to learn
+              interpretable representations from electronic health records and genotype data,
+              supporting phenotyping, incidence prediction, and gene discovery.
+            </li>
+            <li>
+              <strong>Generative AI for Biology:</strong>
+              I develop foundation models for irregular single-cell RNA-seq time-series data and study
+              domain adaptation methods that leverage unlabeled data.
+            </li>
+          </ol>
+        </section>
+<!--                        <p><strong class="emphasis">Lab Openings</strong>. We are warmly welcoming new members to the <a href="lab.html">MAIL Lab</a>!</p>-->
+        <p><strong class="emphasis">Lab Opening.</strong>
+            I am not currently recruiting Ph.D. students.
 <!--                        We are hiring Ph.D. students and research interns interested in AI (e.g., LLMs, RL，Agents) and biomedical applications!-->
-                        </p>
-
-                        <!-- Ph.D. Positions -->
+        </p>
+        <!-- Ph.D. Positions -->
 <!--                        <div style="margin-left: 20px; margin-bottom: 15px;">-->
 <!--                            <strong>Ph.D. Students (<b> 2 Ph.D. positions</b> for <u><b>Fall 2026</b></u>):</strong> Interested Ph.D. applicants should-->
 <!--                            <ul style="margin-left: 20px;">-->
@@ -201,163 +82,137 @@
 <!--                            <li>Bonus: Experience applying computational methods to biomedical applications.</li>-->
 <!--                            </ul>-->
 <!--                        </div>-->
-                        <!-- Research Interns -->
-                        <div style="margin-left: 20px; margin-bottom: 15px;">
-                          <strong>Research Interns:</strong>
-                          <ul style="margin-left: 40px;">
-                            <li>We welcome both <b>undergraduate and graduate interns</b> from Ohio University and other institutions.</li>
-                          </ul>
-                        </div>
-
-                        <p><strong style="color:#990000";>Collaboration with Me</strong>.
-                        I am open to external opportunities for invited talks, research collaborations, and part-time consulting employment.
-                        <hr>
-                        <h2 id="news">&#9992; News</h2>
-
-                        <p><strong>[Oct 2026]</strong>
-                          Our paper <a href="https://arxiv.org/abs/2605.29146"><i>SafeRx-Agent: A Knowledge-Grounded Multi-Agent Framework for Safe and Explainable Medication Recommendation</i></a>
-                          is presented orally in the <i>Trustworthy Language Model Agents for High-Stakes Industry Applications</i> session at the EMNLP 2026 main conference.
-                        </p>
-
-                        <p><strong>[Oct 2026]</strong>
-                          I received $15,000 in AWS Credits through the AWS &amp; NVIDIA Race to AI Program at Ohio University.
-                        </p>
-
-                        <p><strong>[Sep 2026]</strong>
-                          Two papers, <a href="https://arxiv.org/abs/2610.18672"><i>SMI: Ontology-Grounded Semantic IDs for Hierarchy-Aware Medical Concept Representation</i></a> and <i>Severity-Controlled Prediction Sets for Medication Recommendation</i>,
-                          have been accepted at NeurIPS 2026.
-                        </p>
-                        <p><strong>[Sep 2026]</strong>
-                          Our paper <a href="https://arxiv.org/abs/2609.30763"><i>HCOE: Hyperbolic Clinical Ontology Embeddings from Biomedical Language Models</i></a>
-                          has been accepted at IEEE BIBM 2026.
-                        </p>
-
-                        <p><strong>[Sep 2026]</strong>
-                        I received a 750,000 ACCESS Credit Discover research computing allocation through the NSF-funded ACCESS program to support our research on evidence-grounded drug discovery agents. This provides access to advanced computing resources, equivalent to approximately 11,250 A100 GPU-hours.
-                        </p>
-
-                        <p><strong>[Sep 2026]</strong>
-                          I am serving as an Area Chair for the NeurIPS 2026 Workshop on GenAI for Health.
-                        </p>
-
-                        <p><strong>[Aug 2026]</strong>
-                          Our SafeRx-Agent work, <a href="https://arxiv.org/abs/2605.29146"><i>SafeRx-Agent: A Knowledge-Grounded Multi-Agent Framework for Safe and Explainable Medication Recommendation</i></a>,
-                          is accepted at the EMNLP 2026 main conference.
-                        </p>
-                        <p><strong>[Aug 2026]</strong>
-                          I was selected as a Human-First AI Initiative Faculty Fellow at Ohio University.
-                        </p>
-                        <p><strong>[Jul 2026]</strong>
-                          I was awarded the Tinker Research Grant from Thinking Machines Lab.
-                        </p>
-                        <p><strong>[May 2025]</strong>
-                          I received Google Cloud Research Credits to support our research on trustworthy LLM in healthcare.
-                        </p>
-                        <p><strong>[Apr 2026]</strong>
-                          I presented an oral talk, <i>Toward Trustworthy LLMs in Healthcare with Medical Ontologies</i>,
-                          at the OSC Research Symposium &amp; NSF AI Workshop.
-                        </p>
-                        <p><strong>[Mar 2026]</strong>
-                          I presented an oral talk and poster, <i>Toward Trustworthy LLMs in Healthcare with Medical Ontologies</i>,
-                          at the 2026 Global AI Youth Forum.
-                        </p>
-                        <p><strong>[Jan 2026]</strong>
-                          <a href="https://academic.oup.com/bib/article/27/1/bbag030/8454868">
-                            PheCode-guided multi-modal topic modeling of electronic health records improves disease incidence prediction and GWAS discovery from UK Biobank
-                          </a>
-                          is accepted at Briefings in Bioinformatics!
-                        </p>
-
-                       <p><strong>[Dec 2025]</strong>
-                          I was awarded the NVIDIA Academic Grant Program Award (Fall 2025).
-                        </p>
-                        <p><strong>[Dec 2025]</strong>
-                          <a href="https://openreview.net/forum?id=Z8RT75Prj1&referrer=%5Bthe%20profile%20of%20Qincheng%20Lu%5D(%2Fprofile%3Fid%3D~Qincheng_Lu1)">
-                            SMI: Semantic Medical ID for Hierarchy-Aware Concept Representation
-                          </a>
-                          is accepted at the NeurIPS 2025 ResponsibleFM Workshop.
-                        </p>
-                       <p><strong>[Oct 2025]</strong>
-                          Our TrajGPT work is accepted at IEEE Journal of Biomedical and Health Informatics (J-BHI).
-                        </p>
-                        <p><strong>[Sep 2025]</strong>
-                          Our TimelyGPT work is accepted at journal Health Information Science and Systems.
-                        </p>
-                        <p><strong>[Aug 2025]</strong>
-                          I joined School of EECS at Ohio University as Assistant Professor.
-                        </p>
-                         <p><strong>[May 2025]</strong>
-                          I Completed my Ph.D. degree at McGill University.
-                        </p>
-                        <!-- Older news
-                        <p><strong>[Nov 2024]</strong>
-                          Our TimelyGPT work at ACM BCB won the Risking Star Award.
-                        </p>
-                        <p><strong>[Oct 2024]</strong>
-                          <a href="for Health Trajectory Analysis">TrajGPT: Irregular Time-Series Representation Learning for Health Trajectory Analysis</a>
-                          will appear at Neurips 2024 workshop TSALM.
-                        </p>
-                        <p><strong>[Sep 2024]</strong>
-                          <a href="https://arxiv.org/abs/2312.00817">TimelyGPT: Extrapolatable Transformer Pre-training for Long-term Time-Series Forecasting in Healthcare</a>
-                          will appear at ACM-BCB with oral presentation!
-                        </p>
-                        <p><strong>[Sep 2024]</strong>
-                          I present an abstract of the work at the CARTaGENE group in Scientific Meeting of the Canadian Translational Geroscience Network.
-                        </p>
-                        <p><strong>[Aug 2024]</strong>
-                          <a href="https://arxiv.org/abs/2312.00817">BiTimelyGPT: Bidirectional Generative Pre-training for Improving Healthcare Time-series Representation Learning</a>
-                          published at MLHC 2024 as a poster paper!
-                        </p>
-                        <p><strong>[Apr 2024]</strong>
-                          I present a tutorial of my KDD work <a href="https://dl.acm.org/doi/abs/10.1145/3534678.3542675">MixEHR-Seed</a> in Workshop - Genomic Medicine, Therapeutics and Health.
-                        </p>
-                        <p><strong>[May 2023]</strong>
-                          I present an abstract of MixEHR-SAGE work in ISMB GLBIO 2023.
-                        </p>
-                        <p><strong>[Apr 2023]</strong>
-                          I receive financial support from Quebec Government via <a href="https://frq.gouv.qc.ca/en/">Quebec Doctoral Scholarship (FRQNT) </a>!
-                        </p>
-                        <p><strong>[May 2022]</strong>
-                          <a href="https://dl.acm.org/doi/abs/10.1145/3534678.3542675">MixEHR-Seed: Automatic phenotyping by a seed-guided topic model</a> published at KDD and won health day best paper award!
-                        </p>
-                        -->
-                        <hr>
-
-
-                        <h2 id="awards">&#127941; Honors, Awards, and Research Support</h2>
-                            <h5>Research Grants and Support (as PI)</h5>
-                            <ul class="vert">
-                                <li>AWS &amp; NVIDIA Race to AI Program, Ohio University &mdash; $15,000 AWS Credits, Oct. 2026</li>
-                                <li>NSF-funded ACCESS Discover Research Computing Allocation, 750,000 ACCESS Credits, 2026–2027</li>
-                                <li>Tinker Research Grant, Thinking Machines Lab, 2026</li>
-                                <li>Google Cloud Research Credits, 2026</li>
-                                <li><a href="https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/">NVIDIA Academic Grant Program Award</a>, 2025</li>
-                            </ul>
-
-                            <h5>Selected Honors and Awards</h5>
-                            <ul class="vert">
-                                <li>Human-First AI Initiative Faculty Fellow, Ohio University, 2026–2027</li>
-                                <li><a href="https://acm-bcb.org/index.php">ACM BCB Rising Scholar Award</a>, 2024</li>
-                                <li><a href="https://frq.gouv.qc.ca/en/">Quebec Doctoral Scholarship (FRQNT)</a>, 2023</li>
-                                <li><a href="https://kdd.org/kdd2022/HealthDay.html">KDD Health Day Best Paper Award</a>, 2022</li>
-                            </ul>
-                </div>
-            </div>
+        <!-- Research Interns -->
+        <div style="margin-left: 20px; margin-bottom: 15px;">
+          <strong>Research Interns:</strong>
+          <ul style="margin-left: 40px;">
+            <li>We welcome both <b>undergraduate and graduate interns</b> from Ohio University and other institutions.</li>
+          </ul>
         </div>
-    </div>
-
-
-
-    <!--Insert footer-->
-    <div id="myFooter"></div>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            fetch('footer.html')
-            .then(response => response.text())
-            .then(content => {
-                document.getElementById('myFooter').innerHTML = content;
-            });
-        });
-    </script>
+        <p><strong class="emphasis">Collaboration with Me</strong>.
+        I am open to external opportunities for invited talks, research collaborations, and part-time consulting employment.</p>
+        <hr>
+        <h2 id="news">News</h2>
+        <p><strong>[Oct 2026]</strong>
+          Our paper <a href="https://arxiv.org/abs/2605.29146"><i>SafeRx-Agent: A Knowledge-Grounded Multi-Agent Framework for Safe and Explainable Medication Recommendation</i></a>
+          is presented orally in the <i>Trustworthy Language Model Agents for High-Stakes Industry Applications</i> session at the EMNLP 2026 main conference.
+        </p>
+        <p><strong>[Oct 2026]</strong>
+          I received $15,000 in AWS Credits through the AWS &amp; NVIDIA Race to AI Program at Ohio University.
+        </p>
+        <p><strong>[Sep 2026]</strong>
+          Two papers, <a href="https://arxiv.org/abs/2610.18672"><i>SMI: Ontology-Grounded Semantic IDs for Hierarchy-Aware Medical Concept Representation</i></a> and <i>Severity-Controlled Prediction Sets for Medication Recommendation</i>,
+          have been accepted at NeurIPS 2026.
+        </p>
+        <p><strong>[Sep 2026]</strong>
+          Our paper <a href="https://arxiv.org/abs/2609.30763"><i>HCOE: Hyperbolic Clinical Ontology Embeddings from Biomedical Language Models</i></a>
+          has been accepted at IEEE BIBM 2026.
+        </p>
+        <p><strong>[Sep 2026]</strong>
+        I received a 750,000 ACCESS Credit Discover research computing allocation through the NSF-funded ACCESS program to support our research on evidence-grounded drug discovery agents. This provides access to advanced computing resources, equivalent to approximately 11,250 A100 GPU-hours.
+        </p>
+        <p><strong>[Sep 2026]</strong>
+          I am serving as an Area Chair for the NeurIPS 2026 Workshop on GenAI for Health.
+        </p>
+        <p><strong>[Aug 2026]</strong>
+          Our SafeRx-Agent work, <a href="https://arxiv.org/abs/2605.29146"><i>SafeRx-Agent: A Knowledge-Grounded Multi-Agent Framework for Safe and Explainable Medication Recommendation</i></a>,
+          is accepted at the EMNLP 2026 main conference.
+        </p>
+        <p><strong>[Aug 2026]</strong>
+          I was selected as a Human-First AI Initiative Faculty Fellow at Ohio University.
+        </p>
+        <p><strong>[Jul 2026]</strong>
+          I was awarded the Tinker Research Grant from Thinking Machines Lab.
+        </p>
+        <p><strong>[May 2025]</strong>
+          I received Google Cloud Research Credits to support our research on trustworthy LLM in healthcare.
+        </p>
+        <p><strong>[Apr 2026]</strong>
+          I presented an oral talk, <i>Toward Trustworthy LLMs in Healthcare with Medical Ontologies</i>,
+          at the OSC Research Symposium &amp; NSF AI Workshop.
+        </p>
+        <p><strong>[Mar 2026]</strong>
+          I presented an oral talk and poster, <i>Toward Trustworthy LLMs in Healthcare with Medical Ontologies</i>,
+          at the 2026 Global AI Youth Forum.
+        </p>
+        <p><strong>[Jan 2026]</strong>
+          <a href="https://academic.oup.com/bib/article/27/1/bbag030/8454868">
+            PheCode-guided multi-modal topic modeling of electronic health records improves disease incidence prediction and GWAS discovery from UK Biobank
+          </a>
+          is accepted at Briefings in Bioinformatics!
+        </p>
+       <p><strong>[Dec 2025]</strong>
+          I was awarded the NVIDIA Academic Grant Program Award (Fall 2025).
+        </p>
+        <p><strong>[Dec 2025]</strong>
+          <a href="https://openreview.net/forum?id=Z8RT75Prj1&referrer=%5Bthe%20profile%20of%20Qincheng%20Lu%5D(%2Fprofile%3Fid%3D~Qincheng_Lu1)">
+            SMI: Semantic Medical ID for Hierarchy-Aware Concept Representation
+          </a>
+          is accepted at the NeurIPS 2025 ResponsibleFM Workshop.
+        </p>
+       <p><strong>[Oct 2025]</strong>
+          Our TrajGPT work is accepted at IEEE Journal of Biomedical and Health Informatics (J-BHI).
+        </p>
+        <p><strong>[Sep 2025]</strong>
+          Our TimelyGPT work is accepted at journal Health Information Science and Systems.
+        </p>
+        <p><strong>[Aug 2025]</strong>
+          I joined School of EECS at Ohio University as Assistant Professor.
+        </p>
+         <p><strong>[May 2025]</strong>
+          I Completed my Ph.D. degree at McGill University.
+        </p>
+        <!-- Older news
+        <p><strong>[Nov 2024]</strong>
+          Our TimelyGPT work at ACM BCB won the Risking Star Award.
+        </p>
+        <p><strong>[Oct 2024]</strong>
+          <a href="for Health Trajectory Analysis">TrajGPT: Irregular Time-Series Representation Learning for Health Trajectory Analysis</a>
+          will appear at Neurips 2024 workshop TSALM.
+        </p>
+        <p><strong>[Sep 2024]</strong>
+          <a href="https://arxiv.org/abs/2312.00817">TimelyGPT: Extrapolatable Transformer Pre-training for Long-term Time-Series Forecasting in Healthcare</a>
+          will appear at ACM-BCB with oral presentation!
+        </p>
+        <p><strong>[Sep 2024]</strong>
+          I present an abstract of the work at the CARTaGENE group in Scientific Meeting of the Canadian Translational Geroscience Network.
+        </p>
+        <p><strong>[Aug 2024]</strong>
+          <a href="https://arxiv.org/abs/2312.00817">BiTimelyGPT: Bidirectional Generative Pre-training for Improving Healthcare Time-series Representation Learning</a>
+          published at MLHC 2024 as a poster paper!
+        </p>
+        <p><strong>[Apr 2024]</strong>
+          I present a tutorial of my KDD work <a href="https://dl.acm.org/doi/abs/10.1145/3534678.3542675">MixEHR-Seed</a> in Workshop - Genomic Medicine, Therapeutics and Health.
+        </p>
+        <p><strong>[May 2023]</strong>
+          I present an abstract of MixEHR-SAGE work in ISMB GLBIO 2023.
+        </p>
+        <p><strong>[Apr 2023]</strong>
+          I receive financial support from Quebec Government via <a href="https://frq.gouv.qc.ca/en/">Quebec Doctoral Scholarship (FRQNT) </a>!
+        </p>
+        <p><strong>[May 2022]</strong>
+          <a href="https://dl.acm.org/doi/abs/10.1145/3534678.3542675">MixEHR-Seed: Automatic phenotyping by a seed-guided topic model</a> published at KDD and won health day best paper award!
+        </p>
+        -->
+        <hr>
+        <h2 id="awards">Honors, Awards, and Research Support</h2>
+            <h5>Research Grants and Support (as PI)</h5>
+            <ul class="vert">
+                <li>AWS &amp; NVIDIA Race to AI Program, Ohio University &mdash; $15,000 AWS Credits, Oct. 2026</li>
+                <li>NSF-funded ACCESS Discover Research Computing Allocation, 750,000 ACCESS Credits, 2026–2027</li>
+                <li>Tinker Research Grant, Thinking Machines Lab, 2026</li>
+                <li>Google Cloud Research Credits, 2026</li>
+                <li><a href="https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/">NVIDIA Academic Grant Program Award</a>, 2025</li>
+            </ul>
+            <h5>Selected Honors and Awards</h5>
+            <ul class="vert">
+                <li>Human-First AI Initiative Faculty Fellow, Ohio University, 2026–2027</li>
+                <li><a href="https://acm-bcb.org/index.php">ACM BCB Rising Scholar Award</a>, 2024</li>
+                <li><a href="https://frq.gouv.qc.ca/en/">Quebec Doctoral Scholarship (FRQNT)</a>, 2023</li>
+                <li><a href="https://kdd.org/kdd2022/HealthDay.html">KDD Health Day Best Paper Award</a>, 2022</li>
+            </ul>
+  </main>
+</div>
+<div id="myFooter"></div>
 </body>
 </html>

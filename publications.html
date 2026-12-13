@@ -1,317 +1,199 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <!-- Meta Information -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="author" content="Ziyang Song">
-    <meta name="description" content="Personal website of Ziyang Song, PhD at McGill University focusing on healthcare AI research.">
-    <meta name="keywords" content="Ziyang Song, McGill University, AI for Healthcare, Machine Learning, Generative AI, Probabilistic Machine Learning, Time-series">
-
-    <!-- Title & Icon -->
-    <title>Ziyang Song</title>
-    <link rel="icon" type="image/x-icon" href="images/mcgill-university-logo-small.png">
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.0/dist/css/bootstrap.min.css" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Ziyang Song">
+  <meta name="description" content="Research publications by Ziyang Song, Assistant Professor at Ohio University, on AI for health and biomedical data.">
+  <meta name="keywords" content="Ziyang Song, Ohio University, AI for Health, Machine Learning">
+  <title>Publications | Ziyang Song | Ohio University</title>
+  <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
-
 <body>
-    <style>
-        :root{
-            --sidebar-width: 320px;  /* 固定 sidebar 宽度（桌面端） */
-            --avatar-max: 260px;     /* 固定头像最大宽度（视觉大小） */
-        }
-
-        body {
-            font-family: 'Roboto', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-        }
-
-        .heading {
-            word-wrap: break-word;
-            font-family: 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-            font-size: 32px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            white-space: nowrap;
-        }
-
-        .info-text {
-            margin-bottom: 10px;
-        }
-
-        .university-color {
-            color: #990000;
-        }
-
-        .link-list a {
-            margin-right: 5px;
-        }
-
-        .content-spacing {
-            margin-top: 30px;
-        }
-
-        .headshot {
-            width: 100%;
-            max-width: var(--avatar-max);
-            height: auto;
-            display: block;
-            margin: 0 auto;
-        }
-
-        @media (min-width: 768px){
-            .sidebar-col{
-                flex: 0 0 var(--sidebar-width) !important;
-                max-width: var(--sidebar-width) !important;
-            }
-            .main-col{
-                flex: 1 1 auto !important;
-                max-width: calc(100% - var(--sidebar-width)) !important;
-            }
-            .link-list{
-                white-space: nowrap;
-            }
-        }
-
-        a {
-            color: #2B5597;
-        }
-    </style>
-
-    <!-- Navigation -->
-    <div id="navbar"></div>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            fetch('navbar.html')
-            .then(response => response.text())
-            .then(content => {
-                document.getElementById('navbar').innerHTML = content;
-            });
-        });
-    </script>
-
-    <div class="container">
-        <!-- Contact Info on the Sidebar -->
-        <div class="row">
-            <div class="col-md-3 col-xs-12 content-spacing">
-                <div class="heading">Ziyang Song</div>
-                <div class="row">
-                    <div class="col-md-10 col-xs-4">
-                        <img class="img-fluid headshot" src="images/Ziyang_Song_Photo.png" alt="Avatar of Ziyiang Song">
-                    </div>
-                </div>
-                <div class="info-text">
-                    <i>Assistant Professor</i><br>
-                    <a href="https://www.ohio.edu/engineering/eecs/"> School of Electrical Engineering and Computer Science (EECS) </a><br>
-                    <p class="university-color">Ohio University</p>
-                    Athens, Ohio, United States<br>
-                    <b>Email</b>: <span id="email-placeholder"></span>
-                    <script>
-                    document.addEventListener('DOMContentLoaded', function() {
-                        var emailUser = 'ziyangs';
-                        var emailHost = 'ohio.edu';
-                        var emailElement = document.getElementById('email-placeholder');
-                        emailElement.innerHTML = '<a href="mailto:' + emailUser + '@' + emailHost + '">' + emailUser + '@' + emailHost + '</a>';
-                    });
-                    </script>
-                </div>
-                <div class="link-list">
-                    <a href="https://scholar.google.ca/citations?user=fptMer8AAAAJ&hl=en">Google Scholar</a> |
-<!--                     <a href="files/bio.txt">Short Bio</a> |-->
-                    <a href="https://www.linkedin.com/in/ziyang-song-145ba4170/">LinkedIn</a> |
-                    <a href="https://www.xiaohongshu.com/user/profile/6165c75c0000000002020511">Xiaohongshu</a>
-<!--                     <span title="Combined followers across all platforms" style="color:#990000;">
-                        <i class="fas fa-users"></i> 250k+ followers in total
-                    </span> -->
-                </div>
-            </div>
-
-            <!-- Entries Column -->
-            <div class="col-md-9 col-xs-12 content-spacing">
-                <div class="col">
-                    <h2 id="publications">&#128218; Publications</h2>
-                    <p>See my <a href="https://scholar.google.com/citations?user=fptMer8AAAAJ&hl">Google Scholar</a> for the full publication list.
-                        <sup>&dagger;</sup>Equal contribution; <sup>*</sup>Corresponding author
-                    </p>
-                    <hr>
-                    <h4 id="preprints--under-submission">Preprints &amp; Under Submission:</h4>
-                    <ul class="vert">
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2607.21361">XferAgent: Cross-Agent Experience Transfer for Self-Improving LLM Agents</a></strong><br>
-                            Weihao Li, Jun Bai, Xinyu Wang, Qincheng Lu, <u>Ziyang Song</u><sup>*</sup>.<br>
-                            Under review at <i>NAACL</i>. (2026)
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2610.18695">A Refresh Interval Does Not Fully Specify a Refresh Schedule: Learning-Rate-Dependent Placement in Kronecker-Preconditioned Language Model Training</a></strong><br>
-                            Xinyu Wang, Zhiwei Zhai, Ziyu Zhao, Yu Gu, Zijun Yu, Sicheng Lyu, Jingrui Tian, Lei Ding, <u>Ziyang Song</u>, Xiao-Wen Chang.<br>
-                            Under review at <i>NAACL</i>. (2026)
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2610.24346">Measuring the Task Value of Precision Upgrades in Closed-Loop Agents</a></strong><br>
-                            Xinyu Wang, Sicheng Lyu, Ziyu Zhao, Yu Gu, <u>Ziyang Song</u>, Xiao-Wen Chang.<br>
-                            Under review at <i>NAACL</i>. (2026)
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2610.24347">Exact Risk Certificates for Pairwise-Judged Reranking</a></strong><br>
-                            Xinyu Wang, Jingrui Tian, Ziyu Zhao, Sicheng Lyu, Yu Gu, <u>Ziyang Song</u>, Xiao-Wen Chang, Lei Ding.<br>
-                            Under review at <i>NAACL</i>. (2026)
-                        </li>
-                        <li>
-                            scUFC: Single-Cell Unsupervised Fine-Tuning via Clustering for Foundation Models<br>
-                            Yiran Ding, Yixuan Li, <u>Ziyang Song</u><sup>*</sup>.<br>
-                            Under review at <i>ICLR</i>. (2026)
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2608.04193">Patients-like-me: A Variational LM&ndash;GNN Framework for Explainable Clinical Prediction</a></strong><br>
-                            Xinyu Wang, Yixuan Li, Hanwei Wu, Qincheng Lu, Chi-Kuang Yeh, Xiao-Wen Chang, <u>Ziyang Song</u><sup>*</sup>.<br>
-                            Under review at <i>NAACL</i>. (2026)
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2608.05375">DoctorAgents: an agentic framework to iteratively refine AutoML pipeline for small clinical temporal data</a></strong><br>
-                            Ruilin Wang, Bo-Hong Wang, Elizabeth Kourbatski, Jun Bai, Hegang Chen, <u>Ziyang Song</u>, Gilles Boire, Marie Hudson, Yue Li.<br>
-                            Under review at <i>KDD</i>. (2026)
-                        </li>
-                        <li>
-                            FedEHR-GEN: Federated Synthetic Time-Series EHR Generation via Latent Space Alignment and Distribution-Aware Aggregation<br>
-                            Jun Bai, <u>Ziyang Song</u>, Yue Li.<br>
-                            Under review at <i>IEEE Journal of Biomedical and Health Informatics (J-BHI)</i>. (2026)
-                        </li>
-                    </ul>
-                    <hr>
-
-                    <h4 id="conference-papers">Conference Papers:</h4>
-                    <ul class="vert">
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2610.18672">SMI: Ontology-Grounded Semantic IDs for Hierarchy-Aware Medical Concept Representation</a></strong><br>
-                            <u>Ziyang Song</u><sup>*</sup>, Lia Shen, Yixuan Li, Qincheng Lu, Weihao Li, Haoran Xu, He Zhu, Xinyu Wang, Yue Li<sup>*</sup>.<br>
-                            <i>NeurIPS</i>, 2026.
-                        </li>
-                        <li>
-                            Severity-Controlled Prediction Sets for Medication Recommendation<br>
-                            Yu Gu, Zijun Yu, Chi-Kuang Yeh, Xinyu Wang, <u>Ziyang Song</u><sup>*</sup>.<br>
-                            <i>NeurIPS</i>, 2026.
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2609.30763">HCOE: Hyperbolic Clinical Ontology Embeddings from Biomedical Language Models</a></strong><br>
-                            Yixuan Li<sup>&dagger;</sup>, Weihao Li<sup>&dagger;</sup>, <u>Ziyang Song</u><sup>*</sup>.<br>
-                            <i>IEEE BIBM</i>, 2026.
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2605.29146">SafeRx-Agent: A Knowledge-Grounded Multi-Agent Framework for Safe and Explainable Medication Recommendation</a></strong><br>
-                            Xinyu Wang, Hanwei Wu, Zhenghan Tai, Sicheng Lyu, Qincheng Lu, Ziyu Zhao, Jijun Chi, Jingrui Tian, Xiao-Wen Chang, <u>Ziyang Song</u><sup>*</sup>.<br>
-                            <i>EMNLP Main Conference</i>, 2026.
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2312.00817">TimelyGPT: Extrapolatable Transformer Pre-training for Long-term Time-Series Forecasting in Healthcare</a></strong><br>
-                            <u>Ziyang Song</u>, Qincheng Lu, Hao Xu, He Zhu, David Buckeridge, Yue Li. <br>
-                            <i>ACM Conference on Bioinformatics,Computational Biology, and Health Informatics (ACM BCB)</i>, 2024.  <br>
-                            <i class="fas fa-award" style="font-size:18px;"></i> <b>Rising Scholar Award</b>.
+<header id="navbar"></header>
+<div class="wrap layout publications">
+  <aside class="profile" aria-label="Profile">
+    <div class="profile-name">Ziyang Song</div>
+    <img class="portrait" src="images/Ziyang_Song_Photo.png" alt="Ziyang Song" width="254" height="288">
+    <div class="profile-info">
+      <div class="position">Assistant Professor</div>
+      <a class="school" href="https://www.ohio.edu/engineering/eecs/">School of Electrical Engineering and Computer Science (EECS)</a>
+      <div class="affiliation">Ohio University</div>
+    </div>
+    <div class="contact">Athens, Ohio, United States<br>
+      <b>Email</b> <a id="email-placeholder"></a>
+    </div>
+    <div class="social">
+      <a href="https://scholar.google.ca/citations?user=fptMer8AAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/ziyang-song-145ba4170/">LinkedIn</a>
+      <a href="https://www.xiaohongshu.com/user/profile/6165c75c0000000002020511">Xiaohongshu</a>
+    </div>
+  </aside>
+  <main>
+    <h1 id="publications">Publications</h1>
+    <p>See my <a href="https://scholar.google.com/citations?user=fptMer8AAAAJ&hl">Google Scholar</a> for the full publication list.
+        <sup>&dagger;</sup>Equal contribution; <sup>*</sup>Corresponding author
+    </p>
+    <hr>
+    <h4 id="preprints--under-submission">Preprints &amp; Under Submission:</h4>
+    <ul class="vert">
+        <li>
+            <strong><a href="https://arxiv.org/abs/2607.21361">XferAgent: Cross-Agent Experience Transfer for Self-Improving LLM Agents</a></strong><br>
+            Weihao Li, Jun Bai, Xinyu Wang, Qincheng Lu, <u>Ziyang Song</u><sup>*</sup>.<br>
+            Under review at <i>NAACL</i>. (2026)
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2610.18695">A Refresh Interval Does Not Fully Specify a Refresh Schedule: Learning-Rate-Dependent Placement in Kronecker-Preconditioned Language Model Training</a></strong><br>
+            Xinyu Wang, Zhiwei Zhai, Ziyu Zhao, Yu Gu, Zijun Yu, Sicheng Lyu, Jingrui Tian, Lei Ding, <u>Ziyang Song</u>, Xiao-Wen Chang.<br>
+            Under review at <i>NAACL</i>. (2026)
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2610.24346">Measuring the Task Value of Precision Upgrades in Closed-Loop Agents</a></strong><br>
+            Xinyu Wang, Sicheng Lyu, Ziyu Zhao, Yu Gu, <u>Ziyang Song</u>, Xiao-Wen Chang.<br>
+            Under review at <i>NAACL</i>. (2026)
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2610.24347">Exact Risk Certificates for Pairwise-Judged Reranking</a></strong><br>
+            Xinyu Wang, Jingrui Tian, Ziyu Zhao, Sicheng Lyu, Yu Gu, <u>Ziyang Song</u>, Xiao-Wen Chang, Lei Ding.<br>
+            Under review at <i>NAACL</i>. (2026)
+        </li>
+        <li>
+            scUFC: Single-Cell Unsupervised Fine-Tuning via Clustering for Foundation Models<br>
+            Yiran Ding, Yixuan Li, <u>Ziyang Song</u><sup>*</sup>.<br>
+            Under review at <i>ICLR</i>. (2026)
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2608.04193">Patients-like-me: A Variational LM&ndash;GNN Framework for Explainable Clinical Prediction</a></strong><br>
+            Xinyu Wang, Yixuan Li, Hanwei Wu, Qincheng Lu, Chi-Kuang Yeh, Xiao-Wen Chang, <u>Ziyang Song</u><sup>*</sup>.<br>
+            Under review at <i>NAACL</i>. (2026)
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2608.05375">DoctorAgents: an agentic framework to iteratively refine AutoML pipeline for small clinical temporal data</a></strong><br>
+            Ruilin Wang, Bo-Hong Wang, Elizabeth Kourbatski, Jun Bai, Hegang Chen, <u>Ziyang Song</u>, Gilles Boire, Marie Hudson, Yue Li.<br>
+            Under review at <i>KDD</i>. (2026)
+        </li>
+        <li>
+            FedEHR-GEN: Federated Synthetic Time-Series EHR Generation via Latent Space Alignment and Distribution-Aware Aggregation<br>
+            Jun Bai, <u>Ziyang Song</u>, Yue Li.<br>
+            Under review at <i>IEEE Journal of Biomedical and Health Informatics (J-BHI)</i>. (2026)
+        </li>
+    </ul>
+    <hr>
+    <h4 id="conference-papers">Conference Papers:</h4>
+    <ul class="vert">
+        <li>
+            <strong><a href="https://arxiv.org/abs/2610.18672">SMI: Ontology-Grounded Semantic IDs for Hierarchy-Aware Medical Concept Representation</a></strong><br>
+            <u>Ziyang Song</u><sup>*</sup>, Lia Shen, Yixuan Li, Qincheng Lu, Weihao Li, Haoran Xu, He Zhu, Xinyu Wang, Yue Li<sup>*</sup>.<br>
+            <i>NeurIPS</i>, 2026.
+        </li>
+        <li>
+            Severity-Controlled Prediction Sets for Medication Recommendation<br>
+            Yu Gu, Zijun Yu, Chi-Kuang Yeh, Xinyu Wang, <u>Ziyang Song</u><sup>*</sup>.<br>
+            <i>NeurIPS</i>, 2026.
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2609.30763">HCOE: Hyperbolic Clinical Ontology Embeddings from Biomedical Language Models</a></strong><br>
+            Yixuan Li<sup>&dagger;</sup>, Weihao Li<sup>&dagger;</sup>, <u>Ziyang Song</u><sup>*</sup>.<br>
+            <i>IEEE BIBM</i>, 2026.
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2605.29146">SafeRx-Agent: A Knowledge-Grounded Multi-Agent Framework for Safe and Explainable Medication Recommendation</a></strong><br>
+            Xinyu Wang, Hanwei Wu, Zhenghan Tai, Sicheng Lyu, Qincheng Lu, Ziyu Zhao, Jijun Chi, Jingrui Tian, Xiao-Wen Chang, <u>Ziyang Song</u><sup>*</sup>.<br>
+            <i>EMNLP Main Conference</i>, 2026.
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2312.00817">TimelyGPT: Extrapolatable Transformer Pre-training for Long-term Time-Series Forecasting in Healthcare</a></strong><br>
+            <u>Ziyang Song</u>, Qincheng Lu, Hao Xu, He Zhu, David Buckeridge, Yue Li. <br>
+            <i>ACM Conference on Bioinformatics,Computational Biology, and Health Informatics (ACM BCB)</i>, 2024.  <br>
+            <i class="fas fa-award" style="font-size:18px;"></i> <b>Rising Scholar Award</b>.
 <!--                            <a href="papers/24-neurips-multiood.txt"><i class="fa fa-clipboard" aria-hidden="true"></i></a>-->
 <!--                            <a href="https://github.com/ZiyangS/MultiOOD"><i class="fab fa-github" style="font-size:18px"></i></a>-->
-                        </li>
-                        <li>
-                            MixEHR-Nest: Identifying subphenotypes within electronic health records through hierarchical guided-topic modeling<br>
-                            Zilong Wang<sup>&dagger;</sup>, Ruohan Wang<sup>&dagger;</sup>, <u>Ziyang Song</u>, David Buckeridge, Yue Li.<br>
-                            <i>ACM Conference on Bioinformatics,Computational Biology, and Health Informatics (ACM BCB)</i>, 2024.
+        </li>
+        <li>
+            MixEHR-Nest: Identifying subphenotypes within electronic health records through hierarchical guided-topic modeling<br>
+            Zilong Wang<sup>&dagger;</sup>, Ruohan Wang<sup>&dagger;</sup>, <u>Ziyang Song</u>, David Buckeridge, Yue Li.<br>
+            <i>ACM Conference on Bioinformatics,Computational Biology, and Health Informatics (ACM BCB)</i>, 2024.
 <!--                            <a href="papers/24-neurips-multiood.txt"><i class="fa fa-clipboard" aria-hidden="true"></i></a>-->
 <!--                            <a href="https://github.com/ZiyangS/MultiOOD"><i class="fab fa-github" style="font-size:18px"></i></a>-->
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2402.09558">Bidirectional Generative Pre-training for Improving Healthcare Time-series Representation Learning</a></strong><br>
-                            <u>Ziyang Song</u>, Qincheng Lu, He Zhu, David Buckeridge, Yue Li. <br>
-                            <i>Machine Learning for Healthcare Conference (MLHC) and Proceeding of Machine Learning Research (PMLR)</i>, 2024.
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2402.09558">Bidirectional Generative Pre-training for Improving Healthcare Time-series Representation Learning</a></strong><br>
+            <u>Ziyang Song</u>, Qincheng Lu, He Zhu, David Buckeridge, Yue Li. <br>
+            <i>Machine Learning for Healthcare Conference (MLHC) and Proceeding of Machine Learning Research (PMLR)</i>, 2024.
 <!--                            <a href="papers/24-kdd-hyper.txt"><i class="fa fa-clipboard" aria-hidden="true"></i></a>-->
-                        </li>
-                        <li>
-                            Automatic phenotyping by a seed-guided topic model<br>
-                            Ziyang Song, Yuanyi Hu, Aman Verma, Qihui Zhang, David Buckeridge, Yue Li. <br>
-                            <i>KDD</i>, 2022. <br>
-                            <i class="fas fa-award" style="font-size:18px;"></i> <b>HealthDay2022 Best Paper award</b>.
+        </li>
+        <li>
+            Automatic phenotyping by a seed-guided topic model<br>
+            Ziyang Song, Yuanyi Hu, Aman Verma, Qihui Zhang, David Buckeridge, Yue Li. <br>
+            <i>KDD</i>, 2022. <br>
+            <i class="fas fa-award" style="font-size:18px;"></i> <b>HealthDay2022 Best Paper award</b>.
 <!--                            <a href="papers/24-icml-trustllm.txt"><i class="fa fa-clipboard" aria-hidden="true"></i></a>-->
 <!--                            <a href="https://github.com/HowieHwong/TrustLLM"><i class="fab fa-github" style="font-size:18px"></i></a>-->
-                        </li>
-                        <li>
-                            Supervised multi-specialist topic model with applications on large-scale electronic health record data<br>
-                            <u>Ziyang Song</u>, Xavier Sumba, Yixin Xu, Aihua Liu, Liming Guo, Guido Powell, Aman Verma, David Buckeridge, Ariane Marelli, Yue Li. <br>
-                            <i>ACM Conference on Bioinformatics,Computational Biology, and Health Informatics (ACM BCB)</i>, 2021 </b>.
+        </li>
+        <li>
+            Supervised multi-specialist topic model with applications on large-scale electronic health record data<br>
+            <u>Ziyang Song</u>, Xavier Sumba, Yixin Xu, Aihua Liu, Liming Guo, Guido Powell, Aman Verma, David Buckeridge, Ariane Marelli, Yue Li. <br>
+            <i>ACM Conference on Bioinformatics,Computational Biology, and Health Informatics (ACM BCB)</i>, 2021 </b>.
 <!--                            <a href="papers/24-neurips-multiood.txt"><i class="fa fa-clipboard" aria-hidden="true"></i></a>-->
 <!--                            <a href="https://github.com/ZiyangS/MultiOOD"><i class="fab fa-github" style="font-size:18px"></i></a>-->
-                        </li>
-                        <li>
-                            Variational inference of finite asymmetric gaussian mixture models<br>
-                            <u>Ziyang Song</u>, Ornela Bregu, Samr Ali, Nizar Bouguila. <br>
-                            <i>SSCI</i>, 2019.
-                        </li>
-                        <li>
-                            Bayesian learning of infinite asymmetric gaussian mixture models for background subtraction<br>
-                            <u>Ziyang Song</u>, Samr Ali, Nizar Bouguila. <br>
-                            <i>ICIAR</i>, 2019.
-                        </li>
-                    </ul>
-
-                    <h4 id="journal-papers">Journal Papers:</h4>
-                    <ul class="vert">
-                        <li>
-                          PheCode-guided multi-modal topic modeling of electronic health records improves disease incidence prediction and GWAS discovery from UK Biobank.<br>
-                          Ziqi Yang<sup>&dagger;</sup>, <u>Ziyang Song</u><sup>&dagger;</sup>, Shadi Zabad, Marc-Andr&eacute; Legault, Yue Li.<br>
-                          <i>Briefings in Bioinformatics</i>, 2026.
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2410.02133">TrajGPT: Irregular Time-Series Representation Learning of Health Trajectory</a></strong><br>
-                            <u>Ziyang Song</u>, Qincheng Lu, He Zhu, David Buckeridge, Yue Li. <br>
-                            <i>IEEE Journal of Biomedical and Health Informatics (J-BHI)</i>, 2025.
-                        </li>
-                        <li>
-                            <strong><a href="https://arxiv.org/abs/2312.00817">TimelyGPT: Extrapolatable Transformer Pre-training for Long-term Time-Series Forecasting in Healthcare</a></strong><br>
-                            <u>Ziyang Song</u>, Qincheng Lu, Hao Xu, He Zhu, David Buckeridge, Yue Li. <br>
-                            <i>Health Information Science and Systems</i>, 2025.
+        </li>
+        <li>
+            Variational inference of finite asymmetric gaussian mixture models<br>
+            <u>Ziyang Song</u>, Ornela Bregu, Samr Ali, Nizar Bouguila. <br>
+            <i>SSCI</i>, 2019.
+        </li>
+        <li>
+            Bayesian learning of infinite asymmetric gaussian mixture models for background subtraction<br>
+            <u>Ziyang Song</u>, Samr Ali, Nizar Bouguila. <br>
+            <i>ICIAR</i>, 2019.
+        </li>
+    </ul>
+    <h4 id="journal-papers">Journal Papers:</h4>
+    <ul class="vert">
+        <li>
+          PheCode-guided multi-modal topic modeling of electronic health records improves disease incidence prediction and GWAS discovery from UK Biobank.<br>
+          Ziqi Yang<sup>&dagger;</sup>, <u>Ziyang Song</u><sup>&dagger;</sup>, Shadi Zabad, Marc-Andr&eacute; Legault, Yue Li.<br>
+          <i>Briefings in Bioinformatics</i>, 2026.
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2410.02133">TrajGPT: Irregular Time-Series Representation Learning of Health Trajectory</a></strong><br>
+            <u>Ziyang Song</u>, Qincheng Lu, He Zhu, David Buckeridge, Yue Li. <br>
+            <i>IEEE Journal of Biomedical and Health Informatics (J-BHI)</i>, 2025.
+        </li>
+        <li>
+            <strong><a href="https://arxiv.org/abs/2312.00817">TimelyGPT: Extrapolatable Transformer Pre-training for Long-term Time-Series Forecasting in Healthcare</a></strong><br>
+            <u>Ziyang Song</u>, Qincheng Lu, Hao Xu, He Zhu, David Buckeridge, Yue Li. <br>
+            <i>Health Information Science and Systems</i>, 2025.
 <!--                            <a href="papers/24-neurips-multiood.txt"><i class="fa fa-clipboard" aria-hidden="true"></i></a>-->
 <!--                            <a href="https://github.com/ZiyangS/MultiOOD"><i class="fab fa-github" style="font-size:18px"></i></a>-->
-                        </li>
-                        <li>
-                            Modeling electronic health record data using an end-to-end knowledge-graph-informed topic model<br>
-                            Yuesong Zou, Ahmad Pesaranghader, <u>Ziyang Song</u>, Aman Verma, David, Buckeridge, Yue Li.<br>
-                            <i>Scientific Report</i>, 2023.
-                        </li>
-                        <li>
-                            Bayesian inference for infinite asymmetric gaussian mixture with feature selection<br>
-                            <u>Ziyang Song</u>, Samr Ali, Nizar Bouguila. <br>
-                            <i>Soft Computing</i>, 2021.
-                        </li>
-                        <li>
-                            Background subtraction using infinite asymmetric Gaussian mixture models with simultaneous feature selection<br>
-                            <u>Ziyang Song</u>, Samr Ali, Nizar Bouguila. <br>
-                            <i>IET Image Processing</i>, 2020.
-                        </li>
-                        <li>
-                            Nonparametric hierarchical mixture models based on asymmetric gaussian distribution<br>
-                            <u>Ziyang Song</u>, Samr Ali, Nizar Bouguila, Wentao Fan. <br>
-                            <i>Digital Signal Processing</i>, 2019.
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!--Insert footer-->
-    <div id="myFooter"></div>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            fetch('footer.html')
-            .then(response => response.text())
-            .then(content => {
-                document.getElementById('myFooter').innerHTML = content;
-            });
-        });
-    </script>
+        </li>
+        <li>
+            Modeling electronic health record data using an end-to-end knowledge-graph-informed topic model<br>
+            Yuesong Zou, Ahmad Pesaranghader, <u>Ziyang Song</u>, Aman Verma, David, Buckeridge, Yue Li.<br>
+            <i>Scientific Report</i>, 2023.
+        </li>
+        <li>
+            Bayesian inference for infinite asymmetric gaussian mixture with feature selection<br>
+            <u>Ziyang Song</u>, Samr Ali, Nizar Bouguila. <br>
+            <i>Soft Computing</i>, 2021.
+        </li>
+        <li>
+            Background subtraction using infinite asymmetric Gaussian mixture models with simultaneous feature selection<br>
+            <u>Ziyang Song</u>, Samr Ali, Nizar Bouguila. <br>
+            <i>IET Image Processing</i>, 2020.
+        </li>
+        <li>
+            Nonparametric hierarchical mixture models based on asymmetric gaussian distribution<br>
+            <u>Ziyang Song</u>, Samr Ali, Nizar Bouguila, Wentao Fan. <br>
+            <i>Digital Signal Processing</i>, 2019.
+        </li>
+    </ul>
+  </main>
+</div>
+<div id="myFooter"></div>
 </body>
 </html>

@@ -1,0 +1,122 @@
+/* Teaching slides by Ziyang Song. Layout and overview adapted from Zhiqian Chen (RIT). See ../source/SOURCES.md. */
+.reveal{font-family:et-book,Georgia,serif;color:#1F1E1B}
+.reveal .controls,.reveal .progress{display:none !important}
+.reveal .slide-number{display:none !important}
+.reveal .pg{position:absolute;left:64px;bottom:20px;font:400 17px/1 et-book,Georgia,serif;color:#5F5D50;letter-spacing:.04em}
+.reveal .slides{text-align:left}
+.reveal .slides section{padding:0 !important;height:720px;box-sizing:border-box}
+.reveal .slides>section,.reveal .slides>section>section{top:0 !important}
+.reveal h2{position:absolute;top:46px;left:64px;right:56px;white-space:nowrap;margin:0 !important;font-family:et-book,Georgia,serif !important;font-weight:400 !important;font-size:40px !important;
+  line-height:1.12;color:#1F1E1B !important;text-transform:none !important;letter-spacing:0 !important;text-wrap:balance}
+.reveal .mark{position:absolute;top:18px;left:66px;font:400 13px/1 et-book,Georgia,serif;color:#5F5D50;text-transform:uppercase;letter-spacing:.14em}
+.reveal .ref{position:absolute;bottom:22px;right:64px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 13.5px/1.3 et-book,Georgia,serif;color:#4C5B66;text-align:right}
+.reveal .ref a{color:inherit;text-decoration:none} .reveal .ref a:hover{text-decoration:underline}
+.reveal section.cover .cv-left{position:absolute;top:96px;left:64px;width:700px}
+.reveal section.cover .cv-kicker{font:400 14px/1 et-book,Georgia,serif;color:#5F5D50;text-transform:uppercase;letter-spacing:.16em;margin-bottom:28px}
+.reveal section.cover h1{text-wrap:balance;font-family:et-book,Georgia,serif;font-weight:400;margin:0;text-transform:none;color:#1F1E1B;text-align:left;letter-spacing:0}
+.reveal section.cover .cv-author{font:400 21px/1.45 et-book,Georgia,serif;color:#5F5D50}
+.reveal section.cover .cv-author b{color:#1F1E1B;font-weight:600}
+.reveal section.cover .cv-logos{display:flex;align-items:center;gap:36px;margin-top:30px}
+.reveal section.cover .cv-logos img{margin:0;border:0;box-shadow:none;background:none}
+.reveal .slides section p,.reveal .slides section li{text-wrap:pretty}
+.reveal .ov-grid{position:fixed;inset:0;z-index:50;background:#FBFAF7;display:none;overflow:auto;padding:24px;box-sizing:border-box}
+.reveal .ov-grid.on{display:block}
+.reveal .ov-g{display:grid;grid-template-columns:repeat(6,var(--tw));gap:14px;justify-content:center}
+.reveal .ov-h{font:400 13px/1 et-book,Georgia,serif;color:#5F5D50;text-transform:uppercase;letter-spacing:.14em;text-align:center;margin:18px 0 10px}
+.reveal .ov-t{cursor:pointer}
+.reveal .ov-s{position:relative;width:var(--tw);height:calc(var(--tw)*0.5625);overflow:hidden;background:#FBFAF7;outline:1px solid #D7D2CB;border-radius:2px}
+.reveal .ov-s>section{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(var(--k));transform-origin:0 0;display:block;pointer-events:none;text-align:left}
+.reveal .ov-t:hover .ov-s{outline:2px solid #ACA39A}
+.reveal .ov-t.ov-sel .ov-s{outline:3px solid #00694E}
+.reveal .ov-cap{font:400 14px/22px et-book,Georgia,serif;color:#5F5D50;text-align:center}
+.reveal .ov-t.ov-sel .ov-cap{color:#004D39;font-weight:600}
+:root{--pine:#00694e;--em:#004d39;--ice:#e5f3ed;--ink:#1f1e1b;--grey:#4c5b66;--paper:#fbfaf7;--face:et-book,Georgia,serif}
+.reveal .slides section,.reveal .ov-s section{font:400 29px/1.23 var(--face);color:var(--ink);text-align:left;box-sizing:border-box}
+.reveal .ohio{position:absolute;right:32px;top:18px;width:76px;height:auto;margin:0}
+.reveal .mark{color:var(--grey);font-size:14px;letter-spacing:1.6px;top:22px}
+.reveal .mark:before{content:"";display:inline-block;width:18px;height:2px;vertical-align:middle;margin:0 10px 3px 0;background:var(--pine)}
+.reveal h2{top:48px;right:132px;text-align:left;font-variant-numeric:lining-nums;white-space:nowrap;letter-spacing:0!important}
+.reveal .slides .pg,.reveal .ov-s .pg{color:var(--grey);text-decoration:none;bottom:21px;font-size:16px}
+.reveal .pg:hover,.reveal a:hover{color:var(--pine);text-decoration:underline}
+.reveal a{color:var(--em);text-underline-offset:.14em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.reveal .ref{color:var(--grey)}
+.reveal section.cover .cv-left{width:1120px;top:96px}
+.reveal section.cover .cv-kicker{font-size:18px;letter-spacing:.12em;color:var(--grey);margin:0 0 38px}
+.reveal section.cover h1{font-size:70px;line-height:1.04;color:var(--em);max-width:1090px}
+.reveal section.cover h1:after{content:"";display:block;width:120px;height:3px;background:var(--pine);margin:29px 0 25px}
+.reveal section.cover .cv-author{font-size:23px;line-height:1.26;color:var(--grey)}
+.reveal section.cover strong{color:var(--ink);font-size:1.14em}
+.reveal section.cover .cv-logos{margin-top:28px}
+.reveal .body{position:absolute;top:129px;left:64px;width:1152px;height:527px;display:flex;flex-direction:column;justify-content:flex-start;gap:18px;box-sizing:border-box}
+.reveal .body>*{flex-shrink:0;min-width:0}
+.reveal .body.side,.reveal .body.pair{flex-direction:row;gap:42px;align-items:center}
+.reveal .body.pair>.copy,.reveal .body.side>.copy,.reveal .body.side>.column{width:555px;flex-shrink:0}
+.reveal .body.side>.panel{flex:1;min-height:100%}
+.reveal .column{display:flex;flex-direction:column;gap:20px;height:100%}
+.reveal .copy{display:flow-root;text-align:left;font-size:var(--size,29px);line-height:1.23;overflow-wrap:break-word}
+.reveal .copy p{display:block;box-sizing:border-box;position:relative;text-wrap:pretty;line-height:inherit;font:inherit;margin:0;white-space:pre-wrap}
+.reveal .copy p+p{margin-top:var(--gap,16px)}
+.reveal .copy p.gap{margin-top:calc(var(--gap,16px)*1.5)}
+.reveal .copy p.item{padding-left:1em}
+.reveal .copy p.lv1{margin-left:1.05em;font-size:.91em}
+.reveal .copy p.lv2{margin-left:2.20em;font-size:.86em}
+.reveal .copy p.numbered{padding-left:1.42em}
+.reveal .copy p.item:before{content:attr(data-bullet);position:absolute;left:0;top:0;color:var(--pine);font-weight:600;white-space:pre}
+.reveal .copy p.display-math,.reveal .copy p.centred{text-align:center;margin-left:0}
+.reveal .copy p.display-math{line-height:1.3;padding:.10em 0}
+.reveal .copy p.continuation{margin-left:1em}
+.reveal .copy b,.reveal .caption b{color:var(--em);font-weight:600}
+.reveal math{font-family:"Cambria Math","STIX Two Math","STIXGeneral","Latin Modern Math",math;font-size:.94em;line-height:normal;white-space:normal;math-style:compact}
+.reveal .display-math math{math-style:normal;font-size:1em}
+.reveal .copy sup,.reveal .copy sub{font-size:68%;line-height:0}
+.reveal .body.reading .copy{max-width:1135px}
+.reveal .body.reading.air{justify-content:center;padding-bottom:38px}
+.reveal .body.reading.air .copy{max-width:1090px}
+.reveal .body.reading .copy p.display-math:only-of-type{color:var(--em)}
+.reveal .body.reading.agenda .copy{width:100%;margin-top:4px;max-width:1080px}
+.reveal .body.reading.agenda .item{padding-left:1.08em}
+.reveal .body.reading.agenda .item:before{font-size:.84em;top:.12em}
+.reveal .body .panel{position:relative;flex:1;min-height:0;min-width:0;margin:0;padding:0}
+.reveal .body .plate{position:absolute;transform-origin:0 0;margin:0;padding:0;left:0;top:0}
+.reveal .object{box-sizing:border-box;position:absolute;display:flex;align-items:center;justify-content:center}
+.reveal .object.image{overflow:hidden;display:block}
+.reveal .object.image img{max-width:none;max-height:none;border:0;margin:0;box-shadow:none}
+.reveal .object svg{display:block;position:absolute;left:0;top:0;overflow:visible}
+.reveal .caption{line-height:1.11;width:100%;flex:none;text-wrap:balance;overflow-wrap:normal}
+.reveal .box{background:var(--ice);border:1.6px solid var(--pine);border-radius:4px;color:var(--em);padding:3px 9px}
+.reveal .label{padding:0 5px}
+.reveal .oval{background:#e5f3ed;border-radius:100%;border:2px solid #00694e}
+.reveal .oval.middle{background:#c3e3d4}
+.reveal .oval.inner{background:#98c9b6}
+.reveal .wash{background:rgba(0,105,78,.15);border:1.7px solid var(--pine)}
+.reveal .wash.warn{background:rgba(196,50,50,.09);border:1.7px solid #c43232}
+.reveal .outline{border:2px solid var(--pine)}
+.reveal .grid table{border-collapse:collapse;width:100%;height:100%;table-layout:fixed;font:400 22px/1.06 var(--face);margin:0}
+.reveal .grid table th,.reveal .grid table td{box-sizing:border-box;color:var(--ink);font:inherit;padding:0 3px;border:1px solid #b2c6bf;text-align:center;vertical-align:middle;white-space:normal}
+.reveal .grid table th{background:#00694e;font-weight:600;color:white}
+.reveal .grid table th *{color:white!important}
+.reveal .grid table tbody tr:nth-child(odd) td{background:rgba(0,105,78,.05)}
+.reveal .object .cell{width:100%;text-wrap:balance}
+.reveal .slides section:not(.present) .notes,.reveal aside.notes{display:none!important}
+.reveal .ov-s>.cover{display:block}
+.reveal .ov-grid{background:var(--paper)}
+.reveal .ov-cap{color:var(--em)}
+.reveal .slides section img{background:none}
+body.preparing .reveal{visibility:hidden}
+body.preparing:after{content:"";position:fixed;top:0;left:0;height:3px;width:35%;background:var(--pine)}
+.reveal .slides section .pg:focus-visible{outline:2px solid var(--pine)}
+@media print{body.preparing:after{display:none}.reveal .slides section{break-after:page}}
+
+
+.reveal .copy p:not(.display-math),.reveal .cover h1{text-wrap:balance}
+.reveal section[data-id="19.4"] .body mtr:first-child mtd{background:#e5f3ed}
+.reveal section[data-id="19.4"] .body mtr mtd:first-child{background:rgba(196,50,50,.1)}
+.reveal section[data-id="19.4"] .body mtr:first-child mtd:first-child{background:linear-gradient(135deg,#e5f3ed 50%,rgba(196,50,50,.1) 50%)}
+.reveal .copy p.typed-bullet{padding-left:1em;text-indent:-1em}
+.reveal .slides .body .plate{cursor:zoom-in}
+.reveal .zoom-screen{position:fixed;inset:0;z-index:95;background:var(--paper);cursor:zoom-out}
+.reveal .zoom-screen .plate{position:absolute;top:0;left:0;transform-origin:0 0}
+.reveal .zoom-screen .dismiss{position:absolute;top:10px;right:15px;color:var(--em);border:0;background:var(--ice);border-radius:50%;font:28px/36px Georgia;width:38px;height:38px;cursor:pointer}
+.reveal .zoom-screen .plate{color:var(--ink);font:400 29px/1.23 var(--face);text-align:left}
+.reveal .slides .body .plate:focus-visible{outline:2px solid var(--pine)}
+.reveal .math-tail{white-space:nowrap;display:inline-block;max-width:100%}.reveal .word-gap{display:inline-block;width:.2em}

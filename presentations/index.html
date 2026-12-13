@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Teaching | Ziyang Song</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../assets/monogram.svg">
+</head>
+<body>
+  <a href="../teaching.html">Back to Teaching</a>
+  <script>
+    // Preserve the original page-number links in all unmodified slide decks.
+    const course = /^#(AI3300|AI4010)(?:-[0-9]+(?:[.][0-9]+)?)?$/.exec(location.hash);
+    location.replace(course ? '../teaching/' + course[1] + '/index.html' + location.hash : '../teaching.html');
+  </script>
+</body>
+</html>
