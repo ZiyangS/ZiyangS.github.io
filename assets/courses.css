@@ -1,0 +1,81 @@
+
+*{box-sizing:border-box}
+:root{--green:#00694e;--deep:#004d39;--muted:#4c5b66;--rule:#bccfc6;--tint:#e5f3ed}
+body{margin:0;color:#1f1e1b;font:20px/1.3 et-book,Georgia,serif}
+main{max-width:1270px;margin:auto;padding:clamp(26px,4vw,56px) clamp(22px,6vw,72px) 32px}
+header,.meta,footer{display:flex;align-items:center;gap:20px}
+header{justify-content:space-between;padding-bottom:27px;border-bottom:2px solid var(--green)}
+header img{width:clamp(80px,8vw,112px);height:auto;flex:none}
+p,h1,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+h1{font-size:clamp(45px,5vw,66px);line-height:1.07;letter-spacing:-.025em;font-weight:400;color:var(--deep);outline:none}
+p{margin-top:11px;color:var(--muted);font-size:19px}p strong{font-weight:600;color:#1f1e1b}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+li{border-bottom:1px solid var(--rule);scroll-margin-block:20vh}
+.row{display:grid;align-items:center;column-gap:20px}
+.code{color:var(--green);font-size:17px;font-weight:600;letter-spacing:.085em;white-space:nowrap}
+.meta,.count{font-size:18px;color:var(--muted);font-variant-numeric:tabular-nums}
+li:target,li a:hover,li a:focus-visible{background:var(--tint);color:var(--deep)}
+.detail h1{font-size:clamp(35px,4vw,53px);margin-top:16px}
+.back{color:var(--green);font-size:18px}.back:hover{text-decoration:underline;text-underline-offset:4px}
+.meta{margin-top:12px;flex-wrap:wrap;gap:8px 22px}
+.row{grid-template-columns:5em minmax(0,1fr) 4em;padding:10px 8px;font-size:21px;line-height:1.18}
+.num{color:var(--green);font-variant-numeric:tabular-nums}
+.row>:last-child{text-align:right}
+.labels{border-bottom:1px solid var(--rule);color:var(--muted);padding-block:15px 11px}
+.labels span{font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.sr{clip-path:inset(50%);position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap}
+footer{flex-wrap:wrap;color:var(--muted);font-size:16px;padding-top:20px;gap:8px 24px}
+footer b{color:var(--deep);margin-right:4px;font-weight:600}
+.detail header{padding-bottom:20px}
+.intro{padding:20px 0 11px;border-bottom:1px solid var(--green)}
+.intro h2,.intro h3{color:var(--deep);font-weight:400;margin:0;line-height:1.2;font-size:26px}
+.intro p{font-size:19px;color:#1f1e1b;line-height:1.42;margin:7px 0 5px;text-wrap:pretty}
+summary{display:flex;align-items:center;width:fit-content;gap:13px;cursor:pointer;color:var(--green);font-size:20px;padding:8px 4px 8px 0}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--muted);font-size:17px}
+summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+summary:hover,.references a:hover{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.policies{display:grid;grid-template-columns:1.8fr 1fr;gap:14px 46px;background:var(--tint);padding:20px 26px;margin:5px 0 10px;font-size:18px}
+.intro h3{font-size:22px}
+.policies dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 22px;margin:10px 0 0}
+.policies dt{color:var(--muted)}
+.policies dd{margin:0}
+.grades dd{justify-self:end;font-variant-numeric:tabular-nums}
+.references{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 30px;padding-top:13px;border-top:1px solid var(--rule)}
+.references a{color:var(--green);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(max-width:930px){
+ .policies{grid-template-columns:1fr;gap:20px}
+ header{align-items:flex-start}header img{margin-top:6px}
+ .row{grid-template-columns:4em minmax(0,1fr) 3em;gap:12px;font-size:19px}
+ .labels span{font-size:13px}
+}
+@media(max-width:550px){
+ .row{font-size:18px;padding:12px 1px;gap:7px;grid-template-columns:3.7em minmax(0,1fr) 2.7em}
+ .labels span{font-size:12px;letter-spacing:.045em}
+ .intro{padding:16px 0 8px}.intro p,.policies{font-size:17px}.intro h2{font-size:23px}
+ .policies{padding:16px}.policies dl{column-gap:10px}
+ .policies dl:not(.grades){grid-template-columns:1fr;row-gap:2px}
+ .policies dd{margin-bottom:5px}
+ .byline span{text-wrap:pretty}
+ header{gap:10px;padding-bottom:20px}header img{width:68px}
+ h1{font-size:38px}.detail h1{font-size:32px}.code,p,.meta{font-size:16px}
+ .labels span{font-size:12px;letter-spacing:.045em}
+}
+/* Archived semester pages keep the original course and meeting information. */
+.semester main{max-width:1120px}
+.semester nav {display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.semester nav a,.semester .pdf{font-size:18px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.semester h1 {font-size:clamp(33px,4vw,50px)}
+.semester h2 {font-size:25px;font-weight:400;margin:28px 0 9px;color:var(--deep)}
+.semester p,.semester li {color:#1f1e1b;line-height:1.45;font-size:19px;overflow-wrap:anywhere}
+.semester ul {list-style:disc;padding-left:1.2em}
+.semester li {border:0}
+.semester li::marker {color:var(--green)}
+.semester iframe {display:block;border:0}
+.semester footer {border-top:1px solid var(--rule);margin-top:30px}
+.semester .meta{color:var(--muted)}
+@media(max-width:550px){
+ .row{font-size:18px;padding:12px 1px;gap:7px;grid-template-columns:3.7em minmax(0,1fr) 2.7em}
+ .labels span{font-size:12px;letter-spacing:.045em}.semester p,.semester li{font-size:17px}.semester nav a{font-size:17px}}
