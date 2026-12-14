@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en" class="v8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>Knowledge-Guided AI for Clinical Data Science</title>
+<link rel="icon" href="assets/ohio.png">
+<link rel="stylesheet" href="assets/reveal.css">
+<link rel="stylesheet" href="assets/ZiyangSong_Ohio_Presentation_Style.css">
+<link rel="stylesheet" href="assets/faculty.css">
+<link rel="stylesheet" href="assets/faculty-frame.css">
+<link rel="stylesheet" href="assets/cover-option-c.css">
+<style>
+/* Research and backup slides use the deck's absolute object positions. */
+.ppt ul.findings {
+  display:grid; padding-left:28px; list-style:disc;
+  font-weight:400; line-height:1.23;
+}
+.ppt ul.findings li { margin:0; padding-left:5px }
+.ppt table.evidence { line-height:1.18 }
+.ppt table.evidence th { padding:9px 8px; font-weight:700; border-bottom:1.4px solid #9aa7a1 }
+.ppt table.evidence td { padding:8px; border-bottom:1px solid #dde3df }
+.ppt table.evidence tbody tr:last-child td { border-bottom:0 }
+.ppt table.evidence.compact th { padding:7px 6px }
+.ppt table.evidence.compact td { padding:6px }
+/* Fill each prose line within its own column. Leave headings, figures and tables alone. */
+.ppt ul li,
+.ppt ol.object > li > span:last-child,
+.ppt p.identity,
+.ppt :is(.branch, .agenda-topic) > p:not([role="heading"]),
+.ppt:not(.page-09) > p.object:not([role="heading"]) {
+  text-align: justify;
+  text-align-last: left;
+  white-space: normal;
+  text-wrap: wrap !important;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+/* Keep short endings together where possible without locking whole phrases. */
+.ppt ul li { text-wrap: pretty !important; }
+.ppt.page-16 .agenda-topic:nth-child(2) > p:not([role]) { letter-spacing: .003em; }
+.ppt.page-18 .agenda-topic:first-child > p:not([role]) { letter-spacing: -.009em; }
+.ppt.teaching-22 > p.object:nth-of-type(5) { letter-spacing: normal !important; }
+.ppt ul li span,
+.ppt .agenda-topic > p:not([role="heading"]) span,
+.ppt > p.object:not([role="heading"]) a {
+  white-space: normal !important;
+}
+/* Overview copies sit outside .slides, so they also need the frame dimensions. */
+.reveal .ov-s > section.ppt { --frame-left:57.6px; --frame-right:57.6px }
+.reveal .ov-s .ppt .talk-meta {
+  position:absolute; width:max-content; margin:0; padding:0;
+  font:400 18px/22px Arial,"Liberation Sans",sans-serif; color:#737373;
+}
+.reveal .ov-s .ppt .talk-meta.reference {
+  max-width:calc(100% - var(--frame-left) - var(--frame-right) - 114px);
+  text-align:right; white-space:normal; text-wrap:pretty;
+}
+
+/* Presentation controls stay outside the slide canvas and exported pages. */
+.reveal .all-slides {
+  position:fixed; z-index:40;
+  /* Align the button center with the page number on the scaled 1280 × 720 slide. */
+  left:calc(50% - 612px * var(--slide-scale)); bottom:calc(50% - 324px * var(--slide-scale));
+  transform:translate(-50%, 50%);
+  width:clamp(30px, 4vw, 44px); aspect-ratio:1; padding:0; border:0; border-radius:6px;
+  background:transparent; color:#74817d; cursor:pointer; line-height:0;
+}
+@media (max-width:600px) and (max-aspect-ratio:3/2) {
+  .reveal .all-slides {
+    left:calc(50% - 561px * var(--slide-scale));
+    bottom:calc(50% - 360px * var(--slide-scale) - 16px);
+  }
+}
+.reveal .all-slides svg { width:50%; height:50%; fill:currentColor }
+.reveal .all-slides:hover, .reveal .all-slides:focus-visible { color:#00694e; background:#edf5f2 }
+.reveal .all-slides:focus-visible { outline:2px solid #00694e }
+@media print { .reveal .all-slides, .reveal .ov-grid.on { display:none } }
+
+.reveal .ov-grid {
+  --columns:9; --nav-bg:#192430;
+  background:var(--nav-bg); padding:0 clamp(12px, 2vw, 36px) 28px;
+  font:14px/1.3 Arial,"Liberation Sans",sans-serif; color:#edf3f6; text-align:left;
+  overscroll-behavior:contain; touch-action:pan-y; scroll-padding-top:70px;
+}
+@media (max-width:1640px) { .reveal .ov-grid { --columns:6 } }
+@media (max-width:1120px) { .reveal .ov-grid { --columns:5 } }
+@media (max-width:920px) { .reveal .ov-grid { --columns:4 } }
+@media (max-width:740px) { .reveal .ov-grid { --columns:3 } }
+@media (max-width:560px) { .reveal .ov-grid { --columns:2 } }
+@media (max-width:350px) { .reveal .ov-grid { --columns:1 } }
+.reveal .ov-toolbar, .reveal .ov-groups { max-width:2000px; margin:auto }
+.reveal .ov-toolbar {
+  position:sticky; top:0; z-index:1; background:var(--nav-bg); min-height:58px;
+  display:flex; align-items:center; gap:16px;
+}
+.reveal .ov-toolbar strong { margin-right:auto; font-size:19px }
+.reveal .ov-toolbar span { font-size:13px; color:#c4cfd8 }
+.reveal .ov-toolbar button {
+  background:none; border:0; cursor:pointer; color:inherit; font:26px/1 Arial;
+  width:36px; height:36px; border-radius:5px;
+}
+.reveal .ov-toolbar button:is(:hover,:focus-visible) { background:#364757 }
+@media (max-width:560px) { .reveal .ov-toolbar span { display:none } }
+.reveal .ov-groups {
+  display:grid; grid-template-columns:repeat(var(--columns), minmax(0, 1fr)); gap:24px;
+}
+.reveal .ov-g {
+  --span:min(var(--count), var(--columns)); grid-column:span var(--span);
+  grid-template-columns:repeat(var(--span), minmax(0, 1fr)); gap:11px;
+  grid-template-rows:auto 1fr; grid-auto-rows:1fr;
+}
+.reveal .ov-h {
+  grid-column:1/-1; margin:0; padding:0 0 6px; border-bottom:1px solid #455664;
+  font:700 14px/1.25 Arial,sans-serif; letter-spacing:.045em; color:#d2dce4;
+  text-align:left; align-self:end; text-transform:uppercase;
+}
+.reveal .ov-t {
+  background:white; border-radius:5px; overflow:hidden; min-width:0;
+  display:flex; flex-direction:column; scroll-margin-block:12px;
+}
+.reveal .ov-grid .ov-t .ov-s {
+  width:100%; height:auto; aspect-ratio:16/9; outline:0; background:white; border-radius:0;
+}
+.reveal .ov-grid .ov-t .ov-cap {
+  display:flex; gap:7px; padding:8px 9px 10px; border-top:1px solid #e6ecee;
+  font:400 13px/1.25 Arial,sans-serif; color:#182533; text-align:left; overflow-wrap:anywhere;
+}
+.reveal .ov-cap b { flex:none; white-space:nowrap; color:#00694e; font-weight:700; font-variant-numeric:tabular-nums }
+.reveal .ov-t.ov-sel { outline:3px solid #ffab52 }
+.reveal .ov-t:not(.ov-sel):is(:hover,:focus-visible) { outline:3px solid #82d5bb }
+</style>
+</head>
+<body>
+<div class="reveal">
+<button type="button" class="all-slides" hidden aria-label="All slides" aria-haspopup="dialog"
+        aria-expanded="false" aria-keyshortcuts="O Escape" title="All slides (O / Esc)">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M2 2h5v5H2zM9.5 2h5v5h-5zM17 2h5v5h-5zM2 9.5h5v5H2zM9.5 9.5h5v5h-5zM17 9.5h5v5h-5zM2 17h5v5H2zM9.5 17h5v5h-5zM17 17h5v5h-5z"/>
+  </svg>
+</button>
+<div class="slides">
+<section class="ppt main page-01" data-page="1">
+<div class="sb-cover">
+  <div class="sb-intro">
+    <h1 class="title"><span class="green">Knowledge-Guided</span> AI<br/>for Clinical Data Science</h1>
+    <div class="name">Ziyang Song</div>
+    <div class="aff">Assistant Professor</div>
+    <div class="aff">School of Electrical Engineering and Computer Science</div>
+    <img class="university" src="assets/media/image1.png" alt="Ohio University"/>
+  </div>
+  <!-- Option C, Selected Knowledge. Inline artwork from cover_option_c_motif.svg. -->
+  <svg class="identity-motif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 239" role="img" aria-label="Clinical Data, AI, and Medical Knowledge" fill="none">
+    <g class="clinical-data">
+      <rect x="36" y="51" width="88" height="114" rx="6" class="grey" opacity="0.9"/>
+      <rect x="54" y="38" width="88" height="114" rx="6" class="grey" opacity="0.95"/>
+      <rect x="72" y="25" width="88" height="114" rx="6" class="grey"/>
+      <circle cx="91" cy="53" r="3.5" fill="#8D9891"/>
+      <circle cx="91" cy="82" r="3.5" fill="#8D9891"/>
+      <circle cx="91" cy="111" r="3.5" fill="#8D9891"/>
+      <line x1="107" y1="53" x2="143" y2="53" class="line"/>
+      <line x1="107" y1="82" x2="136" y2="82" class="line"/>
+      <line x1="107" y1="111" x2="148" y2="111" class="line"/>
+      <text x="99" y="217" text-anchor="middle" font-size="28" class="text">Clinical Data</text>
+    </g>
+    <g class="ai-method">
+      <line x1="182" y1="101" x2="292" y2="101" class="line"/>
+      <circle cx="360" cy="101" r="46" fill="#FAFAFA" stroke="#222" stroke-width="3.5"/>
+      <text x="360" y="113" text-anchor="middle" font-size="38" font-weight="700" fill="#2B2B2B" font-family="Arial, Helvetica, sans-serif">AI</text>
+    </g>
+    <g class="medical-knowledge">
+      <line x1="428" y1="101" x2="522" y2="101" class="dark knowledge-link"/>
+      <line x1="552" y1="67" x2="612" y2="32" class="dark" opacity="0.55"/>
+      <line x1="552" y1="67" x2="618" y2="96" class="dark" opacity="0.55"/>
+      <line x1="552" y1="67" x2="547" y2="132" class="dark" opacity="0.55"/>
+      <line x1="612" y1="32" x2="684" y2="51" class="dark" opacity="0.55"/>
+      <line x1="618" y1="96" x2="684" y2="51" class="dark" opacity="0.55"/>
+      <line x1="547" y1="132" x2="618" y2="96" class="dark" opacity="0.55"/>
+      <line x1="547" y1="132" x2="618" y2="168" class="dark" opacity="0.55"/>
+      <line x1="618" y1="168" x2="684" y2="121" class="dark" opacity="0.55"/>
+      <line x1="618" y1="96" x2="684" y2="121" class="dark" opacity="0.55"/>
+      <line x1="684" y1="51" x2="684" y2="121" class="dark" opacity="0.55"/>
+
+      <circle cx="552" cy="67" r="14" fill="#B5D5C8"/>
+      <circle cx="612" cy="32" r="10" fill="#B5D5C8"/>
+      <circle cx="618" cy="96" r="11" fill="#B5D5C8"/>
+      <circle cx="547" cy="132" r="10" fill="#B5D5C8"/>
+      <circle cx="618" cy="168" r="10" fill="#B5D5C8"/>
+      <circle cx="684" cy="51" r="9" fill="#B5D5C8"/>
+      <circle cx="684" cy="121" r="9" fill="#B5D5C8"/>
+      <g class="selected-node">
+        <circle cx="603" cy="96" r="28" fill="#0B7355"/>
+        <circle cx="603" cy="96" r="10" fill="#F8F8F8" opacity="0.95"/>
+      </g>
+      <text x="618" y="217" text-anchor="middle" font-size="28" class="text-dark">Medical Knowledge</text>
+    </g>
+  </svg>
+</div>
+<span class="talk-meta page-number">1 / 23</span>
+</section>
+<section class="ppt main page-02" data-page="2">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#000;font-size:42.67px;font-weight:400;">About Me</span></h1>
+</div>
+<ul data-source="92" data-name="About me" class="object findings" style="left:var(--frame-left);right:var(--frame-right);top:182px;row-gap:64px;font-size:24px;line-height:1.5;font-weight:400;color:#000;">
+<li>Assistant Professor in EECS at Ohio University; Ph.D. in Computer Science from McGill University (Mila).</li>
+<li>My research focuses on developing <strong style="font-weight:700;color:inherit;">knowledge-guided AI methods</strong> for clinical data science.</li>
+<li>Research areas: Clinical foundation models, LLM-based agents, and probabilistic machine learning.</li>
+<li>Clinical datasets: UK Biobank, PopHR, MIMIC-III/IV, and eICU.</li>
+</ul>
+<span class="talk-meta section-label">Introduction</span>
+<span class="talk-meta page-number">2 / 23</span>
+</section>
+<section class="ppt main page-03" data-page="3">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Beyond Data-Driven Clinical AI</span></h1>
+</div>
+<svg class="object motif" viewBox="0 0 1000 274" role="img" aria-label="An arrow leads from Clinical Data to Data-Driven AI. A dashed line and question mark connect the model to Biomedical Knowledge." data-name="Clinical Data, Data-Driven AI and Biomedical Knowledge" xmlns="http://www.w3.org/2000/svg" style="left:140px;top:139px;width:1000px;height:274px;font-weight:400;">
+  <g class="clinical-data">
+    <g fill="white" stroke="#9FAAA4" stroke-width="2.5">
+      <rect x="48" y="18" width="158" height="169" rx="5" />
+      <rect x="62" y="32" width="158" height="169" rx="5" />
+      <rect x="76" y="46" width="158" height="169" rx="5" />
+    </g>
+    <g stroke="#9A9F9C" stroke-width="3.4">
+      <path d="M114 76 H205 M114 104 H187 M114 132 H205 M114 160 H187" />
+    </g>
+    <g fill="#9A9F9C">
+      <circle cx="98" cy="76" r="3.8" />
+      <circle cx="98" cy="104" r="3.8" />
+      <circle cx="98" cy="132" r="3.8" />
+      <circle cx="98" cy="160" r="3.8" />
+    </g>
+  </g>
+  <g class="observation-arrow">
+    <path d="M254 113 H375 M362 103 L375 113 L362 123" stroke="#929292" stroke-width="3" fill="none" />
+  </g>
+  <g class="data-driven-ai">
+    <circle cx="483" cy="113" r="77" fill="white" stroke="#333" stroke-width="3" />
+    <g stroke="#78877F" stroke-width="1.8" fill="none">
+      <path d="M448 79 L507 66 L516 152 L460 173 L433 132 L448 79 M433 132 L481 112 L507 66 M481 112 L516 152 M460 173 L481 112" />
+    </g>
+    <g fill="#67796F">
+      <circle cx="448" cy="79" r="8" />
+      <circle cx="507" cy="66" r="8" />
+      <circle cx="433" cy="132" r="8" />
+      <circle cx="481" cy="112" r="8" />
+      <circle cx="516" cy="152" r="8" />
+      <circle cx="460" cy="173" r="8" />
+    </g>
+  </g>
+  <g class="knowledge-gap">
+    <path d="M563 113 H606 M660 113 H706" stroke="#91B5A6" stroke-width="3" stroke-dasharray="6 6" fill="none" />
+    <text x="634" y="104" fill="#00694E" font-size="37" font-weight="400" text-anchor="middle">?</text>
+  </g>
+  <g class="biomedical-knowledge">
+    <g stroke="#00694E" stroke-width="2.5" fill="none">
+      <path d="M710 113 L776 25 L875 61 L806 134 L710 113 L737 196 L806 134 L903 187" />
+    </g>
+    <g fill="#A6CDBE">
+      <circle cx="710" cy="113" r="9" />
+      <circle cx="776" cy="25" r="9" />
+      <circle cx="875" cy="61" r="9" />
+      <circle cx="737" cy="196" r="9" />
+      <circle cx="903" cy="187" r="9" />
+    </g>
+    <circle cx="806" cy="134" r="15" fill="#00694E" />
+  </g>
+  <g class="labels">
+    <g font-size="23" text-anchor="middle">
+      <text x="141" y="244" fill="#333">Clinical Data</text>
+      <text x="483" y="244" fill="#333">Data-Driven AI</text>
+      <text x="806" y="244" fill="#00694E">Biomedical Knowledge</text>
+    </g>
+  </g>
+</svg>
+<ul class="object" data-name="Motivation" style="left:var(--frame-left);right:var(--frame-right);top:437px;display:grid;row-gap:22px;padding-left:29px;list-style:disc;font-size:26px;line-height:1.45;font-weight:400;color:#000;">
+  <li style="padding-left:6px;text-align:left;">AI models learn patterns from clinical data, but these patterns may not fully capture or align with established biomedical knowledge.</li>
+  <li style="padding-left:6px;text-align:left;">Biomedical knowledge provides complementary information beyond clinical data.</li>
+</ul>
+<span class="talk-meta section-label">Introduction</span>
+<span class="talk-meta page-number">3 / 23</span>
+</section>
+<section class="ppt main page-04" data-page="4">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="white-space:nowrap;text-align:left;font-size:40px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:40px;font-weight:700;">Foundation Models for Large-Scale Clinical Data Modeling</span></h1>
+</div>
+<svg class="object trajectory" viewBox="0 0 1164 200" role="img" aria-label="Observed visits separated by four years, then two one-year intervals. The green dot marks the selected future prediction time." xmlns="http://www.w3.org/2000/svg" style="left:var(--frame-left);top:150px;width:1164px;height:200px;">
+  <text x="360" y="28" text-anchor="middle" fill="#444" font-size="23">Observed patient history</text>
+  <text x="902" y="28" text-anchor="middle" fill="#00694e" font-size="23">Future disease trajectory</text>
+  <path d="M58 120 H736" stroke="#333" stroke-width="3" fill="none" />
+  <path d="M736 120 H1100" stroke="#00694e" stroke-width="3" stroke-dasharray="10 8" fill="none" />
+  <g fill="#dce3df" stroke="#9ca9a1" stroke-width="1.5">
+    <rect x="37" y="59" width="78" height="38" rx="3" />
+    <rect x="437" y="59" width="78" height="38" rx="3" />
+    <rect x="537" y="59" width="78" height="38" rx="3" />
+    <rect x="637" y="59" width="78" height="38" rx="3" />
+  </g>
+  <g fill="#65716a" font-size="16" text-anchor="middle">
+    <text x="76" y="83">Visit 1</text>
+    <text x="476" y="83">Visit 2</text>
+    <text x="576" y="83">Visit 3</text>
+    <text x="676" y="83">Visit 4</text>
+  </g>
+  <g stroke="#919b95" stroke-width="2">
+    <path d="M76 97 V113 M476 97 V113 M576 97 V113 M676 97 V113" />
+  </g>
+  <g fill="#333">
+    <circle cx="76" cy="120" r="7" />
+    <circle cx="476" cy="120" r="7" />
+    <circle cx="576" cy="120" r="7" />
+    <circle cx="676" cy="120" r="7" />
+  </g>
+  <g fill="none" stroke="#929b96" stroke-width="1.5">
+    <path d="M76 141 V152 H476 V141 M476 141 V152 H576 V141 M576 141 V152 H676 V141" />
+  </g>
+  <g fill="#555" font-size="19" text-anchor="middle">
+    <text x="276" y="179">4-year gap</text>
+    <text x="526" y="179">1 yr</text>
+    <text x="626" y="179">1 yr</text>
+  </g>
+  <line x1="736" x2="736" y1="46" y2="193" stroke="#9aa39e" stroke-dasharray="5 5" />
+  <g fill="#fff" stroke="#80b3a0" stroke-width="2.5">
+    <circle cx="836" cy="120" r="9" />
+    <circle cx="1036" cy="120" r="9" />
+  </g>
+  <circle cx="936" cy="120" r="12" fill="#00694e" />
+</svg>
+<ul class="object" data-name="TrajGPT" style="left:var(--frame-left);right:var(--frame-right);top:402px;display:grid;row-gap:20px;padding-left:28px;list-style:disc;font-size:24px;line-height:1.23;font-weight:400;">
+  <li style="padding-left:5px;">TrajGPT is a data-driven clinical foundation model that learns from large-scale longitudinal EHR data to forecast disease trajectories.</li>
+  <li style="padding-left:5px;">Without explicit biomedical knowledge, TrajGPT was limited to predicting 194 phenotypes with over 50,000 occurrences each, excluding less frequent phenotypes.</li>
+</ul>
+<span class="talk-meta section-label">Research Foundations</span>
+<span class="talk-meta author-role">First Author</span>
+<div class="talk-meta reference"><span>Song et al. TrajGPT: Irregular Time-Series Representation Learning of Health Trajectory. IEEE J-BHI 2026.</span></div>
+<span class="talk-meta page-number">4 / 23</span>
+</section>
+<section class="ppt main page-05" data-page="5">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Knowledge-Guided Clinical Phenotyping</span></h1>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" class="object plot" width="1164" height="256" viewBox="0 0 1164 256" role="img" aria-label="Patient EHRs are the data input to MixEHR. The type 2 diabetes PheCode guides MixEHR, a probabilistic model, to learn a phenotype topic containing diagnoses and medications." style="left:var(--frame-left);top:140px;width:calc(100% - var(--frame-left) - var(--frame-right));height:244px;">
+  <defs>
+    <marker id="arrow-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7" fill="#858e89"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7" fill="#00694e"/>
+    </marker>
+  </defs>
+  <g transform="translate(77 10)" stroke="#8d9892" fill="white" stroke-width="1.7">
+    <rect x="0" y="0" width="49" height="60" rx="4"/>
+    <rect x="8" y="7" width="49" height="60" rx="4"/>
+    <rect x="16" y="14" width="49" height="60" rx="4"/>
+    <path d="M34 29 H55 M34 40 H51 M34 51 H55 M34 62 H50" stroke-linecap="round" stroke-width="2"/>
+    <g fill="#8d9892" stroke="none">
+      <circle cx="27" cy="29" r="2.5"/>
+      <circle cx="27" cy="40" r="2.5"/>
+      <circle cx="27" cy="51" r="2.5"/>
+      <circle cx="27" cy="62" r="2.5"/>
+    </g>
+  </g>
+  <text x="157" y="54" font-size="21" fill="#333333">Patient EHRs</text>
+  <g transform="translate(27 112)">
+    <text x="158" y="17" font-size="20" fill="#00694e" text-anchor="middle" font-weight="700">PheCode as guidance</text>
+    <rect x="60" y="27" width="196" height="34" rx="4" fill="#fff" stroke="#00694e" stroke-width="1.6"/>
+    <text x="158" y="50" font-size="19" fill="#333333" text-anchor="middle">Type 2 diabetes</text>
+    <path d="M158 61 V68 M75 68 H241 M75 68 V75 M158 68 V75 M241 68 V75" stroke="#00694e" stroke-width="1.6" fill="none"/>
+    <g fill="#e3eee8" stroke="#00694e">
+      <rect x="39" y="75" width="72" height="29" rx="4"/>
+      <rect x="122" y="75" width="72" height="29" rx="4"/>
+      <rect x="205" y="75" width="72" height="29" rx="4"/>
+    </g>
+    <g font-size="16" fill="#00694e" text-anchor="middle">
+      <text x="75" y="95">E11.9</text>
+      <text x="158" y="95">E14.9</text>
+      <text x="241" y="95">E13.9</text>
+    </g>
+  </g>
+  <path d="M300 48 H420 Q440 48 460 100" fill="none" stroke="#858e89" stroke-width="2.2" marker-end="url(#arrow-gray)"/>
+  <path d="M320 170 H421 Q443 170 460 145" fill="none" stroke="#00694e" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <ellipse cx="565" cy="124" rx="94" ry="59" fill="white" stroke="#747e79" stroke-width="1.8"/>
+  <text x="565" y="120" text-anchor="middle" font-size="28" fill="#202724" font-weight="700">MixEHR</text>
+  <text x="565" y="146" text-anchor="middle" font-size="17" fill="#333333">Probabilistic model</text>
+  <path d="M659 124 H759" fill="none" stroke="#858e89" stroke-width="2.2" marker-end="url(#arrow-gray)"/>
+  <text x="805" y="31" font-size="20" fill="#00694e" font-weight="700">Learned phenotype topic</text>
+  <text x="805" y="62" font-size="23" fill="#202724">Type 2 diabetes</text>
+  <circle cx="809" cy="101" r="6" fill="#00694e"/>
+  <text x="823" y="108" font-size="19" fill="#202724">Diagnoses</text>
+  <text x="823" y="133" font-size="18" fill="#555555">E11.9, E14.9, E13.9</text>
+  <circle cx="809" cy="173" r="6" fill="#a8cbbd" stroke="#00694e"/>
+  <text x="823" y="180" font-size="19" fill="#202724">Medications</text>
+  <text x="823" y="205" font-size="18" fill="#555555">Metformin, gliclazide</text>
+</svg>
+<ul class="object" data-name="MixEHR" style="left:var(--frame-left);right:var(--frame-right);top:390px;display:grid;row-gap:12px;padding-left:28px;list-style:disc;font-size:24px;line-height:1.23;font-weight:400;text-wrap:pretty;">
+  <li style="padding-left:5px;">MixEHR-Seed uses expert-defined disease phenotypes to align learned representations with clinical definitions, rather than relying solely on data-driven patterns.</li>
+  <li style="padding-left:5px;">MixEHR-Seed performs clinical phenotyping by projecting each patient’s EHR to 1,569 interpretable phenotype topics.</li>
+  <li style="padding-left:5px;">MixEHR-SAGE uses the learned phenotype representations to improve disease incidence prediction and genetic association analyses.</li>
+</ul>
+<span class="talk-meta section-label">Research Foundations</span>
+<span class="talk-meta author-role">First Author</span>
+<div class="talk-meta reference"><span>Ziyang Song et al. MixEHR-Seed. KDD 2022 · Health Day Best Paper Award.</span><span>Ziqi Yang*, Ziyang Song*, et al. MixEHR-SAGE. Briefings in Bioinformatics 2026.</span></div>
+<span class="talk-meta page-number">5 / 23</span>
+</section>
+<section class="ppt main page-06" data-page="6">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">My Research in Knowledge-Guided Clinical AI</span></h1>
+</div>
+<svg class="object plot" viewBox="0 0 1164 357" role="img" aria-label="Language models and AI agents plus biomedical knowledge. SMI uses a language model and medical ontologies for clinical representation learning. SafeRx-Agent uses AI agents and biomedical evidence for clinical decision support." xmlns="http://www.w3.org/2000/svg" style="left:var(--frame-left);top:136px;width:calc(100% - var(--frame-left) - var(--frame-right));height:357px;">
+  <g transform="translate(350 83)" stroke="#686868" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="-69" y="-49" width="118" height="86" rx="19" fill="white"/>
+    <path d="M-10 -49 V-64"/><circle cx="-10" cy="-70" r="7" fill="#686868" stroke="none"/>
+    <rect x="-80" y="-27" width="11" height="31" rx="5" fill="#d8d8d8" stroke="none"/>
+    <rect x="49" y="-27" width="11" height="31" rx="5" fill="#d8d8d8" stroke="none"/>
+    <circle cx="-35" cy="-14" r="5" fill="#686868" stroke="none"/><circle cx="15" cy="-14" r="5" fill="#686868" stroke="none"/>
+    <path d="M10 15 H63 Q75 15 75 27 V57 Q75 69 63 69 H36 L18 82 V69 H10 Q-2 69 -2 57 V27 Q-2 15 10 15Z" fill="white"/>
+    <path d="M12 31 H61 M12 42 H61 M12 53 H48" stroke="#a0a0a0" stroke-width="3"/>
+  </g>
+  <text x="350" y="199" text-anchor="middle" fill="#1E2B27" font-size="28" font-weight="700">Language Models &amp; AI Agents</text>
+  <text x="582" y="100" text-anchor="middle" dominant-baseline="middle" fill="#686868" font-size="49" font-weight="400">+</text>
+  <g transform="translate(232 0)">
+    <g stroke="#00694e" stroke-width="2.6" fill="none">
+      <path d="M582 19 L507 82 L545 146 L686 146 L660 78 L582 19 M545 146 L660 78"/>
+    </g>
+    <g fill="#a8cbbd">
+      <circle cx="582" cy="19" r="12"/>
+      <circle cx="507" cy="82" r="12"/>
+      <circle cx="545" cy="146" r="12"/>
+      <circle cx="686" cy="146" r="12"/>
+    </g>
+    <circle cx="660" cy="78" r="20" fill="#00694e"/>
+    <text x="582" y="199" text-anchor="middle" fill="#00694e" font-size="28" font-weight="700">Biomedical Knowledge</text>
+  </g>
+  <path d="M582 222 V250 H277.5 V285 M582 250 H886.5 V285" fill="none" stroke="#929292" stroke-width="2.3"/>
+  <g transform="translate(177.5 302)">
+    <rect width="34" height="53" rx="2" fill="#cbdcd5"/>
+    <rect x="41.5" width="34" height="53" rx="2" fill="#a8cbbd"/>
+    <rect x="83" width="34" height="53" rx="2" fill="#82ad9d"/>
+    <rect x="124.5" width="34" height="53" rx="2" fill="#548f7b"/>
+    <rect x="166" width="34" height="53" rx="2" fill="#246f58"/>
+  </g>
+  <g transform="translate(843.5 290)" fill="none">
+    <rect width="86" height="65" rx="5" stroke="#858585" stroke-width="2.4"/>
+    <path d="M15 18 H66 M15 34 H48 M15 50 H38" stroke="#9b9b9b" stroke-width="3"/>
+    <path d="M62 48 L72 57 L92 32" stroke="#00694e" stroke-width="4"/>
+  </g>
+</svg>
+<div class="object box top branch left" style="left:var(--frame-left);top:510px;width:555.8px;text-align:center;">
+  <p role="heading" aria-level="2" style="font-size:28px;line-height:32px;font-weight:700;margin-bottom:12px;">Clinical Representation Learning</p>
+  <p style="font-size:21.33px;line-height:1.35;padding-inline:12px;font-weight:400;white-space:normal;">Biomedical knowledge improves medical concept representations for downstream clinical tasks.</p>
+</div>
+<div class="object box top branch right" style="right:var(--frame-right);top:510px;width:555.8px;text-align:center;">
+  <p role="heading" aria-level="2" style="font-size:28px;line-height:32px;font-weight:700;margin-bottom:12px;">Clinical Decision Support</p>
+  <p style="font-size:21.33px;line-height:1.35;padding-inline:12px;font-weight:400;white-space:normal;">Biomedical knowledge guides clinical decision-making and helps verify AI outputs.</p>
+</div>
+<span class="talk-meta section-label">Research Overview</span>
+<span class="talk-meta page-number">6 / 23</span>
+</section>
+<section class="ppt main page-07" data-page="7">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Limitations of Data-Driven Concept Representations</span></h1>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" class="object plot" role="img" aria-label="Expert-defined medical ontology. The highlighted path follows 3, 3.3, 50, E11 and E11.2 to type 2 diabetes mellitus with kidney complications."
+     viewBox="0 0 590 407" style="left:var(--frame-left);top:124px;width:590px;height:407px;">
+  <text x="0" y="25" font-size="23" fill="#1e2b27" text-anchor="start" font-weight="400">Expert-defined medical ontology</text>
+  <path d="M308 81 V92 H196 V104 M308 92 H420 V104" stroke="#a5ada9" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M308 81 V92 H196 V104" stroke="#00694e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 134 V160 M196 190 V216" stroke="#00694e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 246 V260 H70 V272" stroke="#a5ada9" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 246 V260 H270 V272" stroke="#00694e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 302 V328" stroke="#a5ada9" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M270 302 V315 H205 V328" stroke="#a5ada9" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M270 302 V315 H335 V328" stroke="#00694e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420 134 V160 M420 190 V204" stroke="#a5ada9" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="279" y="51" width="58" height="30" rx="4" fill="#edf0ee" stroke="#a5ada9" stroke-width="1.5"/>
+  <text x="308" y="72" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">Root</text>
+  <rect x="167" y="104" width="58" height="30" rx="4" fill="#e3eee8" stroke="#00694e" stroke-width="1.5"/>
+  <text x="196" y="125" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">3</text>
+  <rect x="167" y="160" width="58" height="30" rx="4" fill="#e3eee8" stroke="#00694e" stroke-width="1.5"/>
+  <text x="196" y="181" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">3.3</text>
+  <rect x="167" y="216" width="58" height="30" rx="4" fill="#e3eee8" stroke="#00694e" stroke-width="1.5"/>
+  <text x="196" y="237" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">50</text>
+  <rect x="391" y="104" width="58" height="30" rx="4" fill="#edf0ee" stroke="#a5ada9" stroke-width="1.5"/>
+  <text x="420" y="125" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">7</text>
+  <rect x="391" y="160" width="58" height="30" rx="4" fill="#edf0ee" stroke="#a5ada9" stroke-width="1.5"/>
+  <text x="420" y="181" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">7.1</text>
+  <rect x="41" y="272" width="58" height="30" rx="4" fill="#edf0ee" stroke="#a5ada9" stroke-width="1.5"/>
+  <text x="70" y="293" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">E10</text>
+  <rect x="241" y="272" width="58" height="30" rx="4" fill="#e3eee8" stroke="#00694e" stroke-width="1.5"/>
+  <text x="270" y="293" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">E11</text>
+  <rect x="41" y="328" width="58" height="30" rx="4" fill="#edf0ee" stroke="#a5ada9" stroke-width="1.5"/>
+  <text x="70" y="349" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">E10.0</text>
+  <rect x="176" y="328" width="58" height="30" rx="4" fill="#edf0ee" stroke="#a5ada9" stroke-width="1.5"/>
+  <text x="205" y="349" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">E11.0</text>
+  <rect x="306" y="328" width="58" height="30" rx="4" fill="#e3eee8" stroke="#00694e" stroke-width="1.5"/>
+  <text x="335" y="349" font-size="18" fill="#1e2b27" text-anchor="middle" font-weight="400">E11.2</text>
+  <text x="158" y="125" font-size="17" fill="#1e2b27" text-anchor="end" font-weight="400">Endocrine disease</text>
+  <text x="158" y="181" font-size="17" fill="#1e2b27" text-anchor="end" font-weight="400">Diabetes mellitus</text>
+  <text x="158" y="226" font-size="17" fill="#1e2b27" text-anchor="end" font-weight="400">Diabetes mellitus</text>
+  <text x="158" y="246" font-size="17" fill="#1e2b27" text-anchor="end" font-weight="400">with complication</text>
+  <text x="307" y="293" font-size="17" fill="#1e2b27" text-anchor="start" font-weight="400">Type 2 diabetes</text>
+  <text x="457" y="116" font-size="17" fill="#1e2b27" text-anchor="start" font-weight="400">Circulatory</text>
+  <text x="457" y="136" font-size="17" fill="#1e2b27" text-anchor="start" font-weight="400">disease</text>
+  <text x="457" y="181" font-size="17" fill="#1e2b27" text-anchor="start" font-weight="400">Hypertension</text>
+  <text x="420" y="221" font-size="18" fill="#737373" text-anchor="middle" font-weight="400">…</text>
+  <text x="335" y="376" font-size="17" fill="#1e2b27" text-anchor="middle" font-weight="400">Type 2 diabetes mellitus</text>
+  <text x="335" y="396" font-size="17" fill="#1e2b27" text-anchor="middle" font-weight="400">with kidney complications</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="object plot" role="img" aria-label="BioBERT one-hop relation prediction accuracy across successive levels, from coarser to finer: 85.1%, 76.1%, 68.3% and 58.6%."
+     viewBox="600 0 564.8 407" style="right:var(--frame-right);top:124px;width:564.8px;height:407px;">
+  <text x="612" y="25" font-size="23" fill="#1e2b27" text-anchor="start" font-weight="400">BioBERT one-hop relation prediction accuracy (%)</text>
+  <text x="936" y="400" font-size="18" fill="#737373" text-anchor="middle" font-weight="400">Coarser to finer levels</text>
+  <path d="M758.0 84 V354" stroke="#e2e6e4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="758.0" y="378" font-size="18" fill="#737373" text-anchor="middle" font-weight="400">0</text>
+  <path d="M847.0 84 V354" stroke="#e2e6e4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="847.0" y="378" font-size="18" fill="#737373" text-anchor="middle" font-weight="400">25</text>
+  <path d="M936.0 84 V354" stroke="#e2e6e4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="936.0" y="378" font-size="18" fill="#737373" text-anchor="middle" font-weight="400">50</text>
+  <path d="M1025 84 V233 M1025 261 V354" stroke="#e2e6e4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1025.0" y="378" font-size="18" fill="#737373" text-anchor="middle" font-weight="400">75</text>
+  <path d="M1114.0 84 V354" stroke="#e2e6e4" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1114.0" y="378" font-size="18" fill="#737373" text-anchor="middle" font-weight="400">100</text>
+  <text x="743" y="121" font-size="18" fill="#1e2b27" text-anchor="end" font-weight="400">Level 1 → 2</text>
+  <rect x="758" y="98" width="302.956" height="33" fill="#b9c7c0" data-series="BioBERT accuracy (%), parent prediction by ontology level" data-category="Level 2 subcategory" data-value="85.1"/>
+  <text class="value" x="1070.956" y="121" font-size="18" fill="#1e2b27" text-anchor="start" font-weight="400">85.1</text>
+  <text x="743" y="187" font-size="18" fill="#1e2b27" text-anchor="end" font-weight="400">Level 2 → 3</text>
+  <rect x="758" y="164" width="270.916" height="33" fill="#a3b5ac" data-series="BioBERT accuracy (%), parent prediction by ontology level" data-category="Level 3 CCS group" data-value="76.1"/>
+  <text class="value" x="1038.916" y="187" font-size="18" fill="#1e2b27" text-anchor="start" font-weight="400">76.1</text>
+  <text x="743" y="253" font-size="18" fill="#1e2b27" text-anchor="end" font-weight="400">Level 3 → 4</text>
+  <rect x="758" y="230" width="243.148" height="33" fill="#859e91" data-series="BioBERT accuracy (%), parent prediction by ontology level" data-category="Level 4 ICD code" data-value="68.3"/>
+  <text class="value" x="1011.148" y="253" font-size="18" fill="#1e2b27" text-anchor="start" font-weight="400">68.3</text>
+  <text x="743" y="319" font-size="18" fill="#1e2b27" text-anchor="end" font-weight="400">Level 4 → 5</text>
+  <rect x="758" y="296" width="208.616" height="33" fill="#647d70" data-series="BioBERT accuracy (%), parent prediction by ontology level" data-category="Level 5 decimal code" data-value="58.6"/>
+  <text class="value" x="976.616" y="319" font-size="18" fill="#1e2b27" text-anchor="start" font-weight="400">58.6</text>
+  <path d="M758 84 V354 H1114" stroke="#a5ada9" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<ul class="object findings" style="left:var(--frame-left);top:538px;width:calc(100% - var(--frame-left) - var(--frame-right));font-size:23px;row-gap:10px;">
+  <li>Data-driven representations alone struggle to capture fine-grained clinical concept relationships.</li>
+  <li>The long-tailed distribution of clinical concepts limits the data available for learning informative representations.</li>
+</ul>
+<span class="talk-meta section-label">Clinical Representation Learning</span>
+<span class="talk-meta page-number">7 / 23</span>
+</section>
+<section class="ppt main page-08" data-page="8">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">SMI: Clinical Concept Representations with Ontologies</span></h1>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" class="object plot" role="img" aria-label="The five-level ontology path for E11.2 is encoded with a biomedical language model and its embeddings are summed." viewBox="0 0 1164.8 365" style="left:var(--frame-left);top:145px;width:calc(100% - var(--frame-left) - var(--frame-right));height:365px;">
+  <defs>
+    <marker id="a8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8" fill="#87928c"/>
+    </marker>
+    <marker id="g8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8" fill="#00694e"/>
+    </marker>
+  </defs>
+  <text x="8" y="25" font-size="23" fill="#1e2b27" text-anchor="start" font-weight="400">Ontology path</text>
+  <text x="530" y="25" font-size="23" fill="#1e2b27" text-anchor="middle" font-weight="400">Biomedical language model</text>
+  <text x="976" y="25" font-size="23" fill="#1e2b27" text-anchor="middle" font-weight="400">Hierarchy-aware concept embedding</text>
+  <path d="M40 93 V118" fill="none" stroke="#00694e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="8" y="61" width="64" height="32" rx="4" fill="#e1eee8" stroke="#00694e" stroke-width="1.5"/>
+  <text x="40" y="83" font-size="19" fill="#1e2b27" text-anchor="middle" font-weight="400">3</text>
+  <text x="88" y="83.0" font-size="20" fill="#1e2b27" text-anchor="start" font-weight="400">Endocrine disease</text>
+  <path d="M380 77 H419" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8)"/>
+  <rect x="434" y="64" width="23" height="26" rx="1.5" fill="#d3e4dc"/>
+  <rect x="461" y="64" width="23" height="26" rx="1.5" fill="#b8d1c6"/>
+  <rect x="488" y="64" width="23" height="26" rx="1.5" fill="#93b9aa"/>
+  <rect x="515" y="64" width="23" height="26" rx="1.5" fill="#71a28f"/>
+  <rect x="542" y="64" width="23" height="26" rx="1.5" fill="#438972"/>
+  <rect x="569" y="64" width="23" height="26" rx="1.5" fill="#146c53"/>
+  <path d="M600 77 H661 L750 191" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 150 V175" fill="none" stroke="#00694e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="8" y="118" width="64" height="32" rx="4" fill="#e1eee8" stroke="#00694e" stroke-width="1.5"/>
+  <text x="40" y="140" font-size="19" fill="#1e2b27" text-anchor="middle" font-weight="400">3.3</text>
+  <text x="88" y="140.0" font-size="20" fill="#1e2b27" text-anchor="start" font-weight="400">Diabetes mellitus</text>
+  <path d="M380 134 H419" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8)"/>
+  <rect x="434" y="121" width="23" height="26" rx="1.5" fill="#b8d1c6"/>
+  <rect x="461" y="121" width="23" height="26" rx="1.5" fill="#93b9aa"/>
+  <rect x="488" y="121" width="23" height="26" rx="1.5" fill="#71a28f"/>
+  <rect x="515" y="121" width="23" height="26" rx="1.5" fill="#438972"/>
+  <rect x="542" y="121" width="23" height="26" rx="1.5" fill="#146c53"/>
+  <rect x="569" y="121" width="23" height="26" rx="1.5" fill="#d3e4dc"/>
+  <path d="M600 134 H661 L750 191" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 207 V232" fill="none" stroke="#00694e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="8" y="175" width="64" height="32" rx="4" fill="#e1eee8" stroke="#00694e" stroke-width="1.5"/>
+  <text x="40" y="197" font-size="19" fill="#1e2b27" text-anchor="middle" font-weight="400">50</text>
+  <text x="88" y="186.0" font-size="20" fill="#1e2b27" text-anchor="start" font-weight="400">Diabetes mellitus</text>
+  <text x="88" y="208.0" font-size="20" fill="#1e2b27" text-anchor="start" font-weight="400">with complication</text>
+  <path d="M380 191 H419" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8)"/>
+  <rect x="434" y="178" width="23" height="26" rx="1.5" fill="#93b9aa"/>
+  <rect x="461" y="178" width="23" height="26" rx="1.5" fill="#71a28f"/>
+  <rect x="488" y="178" width="23" height="26" rx="1.5" fill="#438972"/>
+  <rect x="515" y="178" width="23" height="26" rx="1.5" fill="#146c53"/>
+  <rect x="542" y="178" width="23" height="26" rx="1.5" fill="#d3e4dc"/>
+  <rect x="569" y="178" width="23" height="26" rx="1.5" fill="#b8d1c6"/>
+  <path d="M600 191 H661 L750 191" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 264 V289" fill="none" stroke="#00694e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="8" y="232" width="64" height="32" rx="4" fill="#e1eee8" stroke="#00694e" stroke-width="1.5"/>
+  <text x="40" y="254" font-size="19" fill="#1e2b27" text-anchor="middle" font-weight="400">E11</text>
+  <text x="88" y="254.0" font-size="20" fill="#1e2b27" text-anchor="start" font-weight="400">Type 2 diabetes</text>
+  <path d="M380 248 H419" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8)"/>
+  <rect x="434" y="235" width="23" height="26" rx="1.5" fill="#71a28f"/>
+  <rect x="461" y="235" width="23" height="26" rx="1.5" fill="#438972"/>
+  <rect x="488" y="235" width="23" height="26" rx="1.5" fill="#146c53"/>
+  <rect x="515" y="235" width="23" height="26" rx="1.5" fill="#d3e4dc"/>
+  <rect x="542" y="235" width="23" height="26" rx="1.5" fill="#b8d1c6"/>
+  <rect x="569" y="235" width="23" height="26" rx="1.5" fill="#93b9aa"/>
+  <path d="M600 248 H661 L750 191" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="8" y="289" width="64" height="32" rx="4" fill="#00694e" stroke="#00694e" stroke-width="1.5"/>
+  <text x="40" y="311" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="400">E11.2</text>
+  <text x="88" y="300.0" font-size="20" fill="#1e2b27" text-anchor="start" font-weight="400">Type 2 diabetes mellitus</text>
+  <text x="88" y="322.0" font-size="20" fill="#1e2b27" text-anchor="start" font-weight="400">with kidney complications</text>
+  <path d="M380 305 H419" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a8)"/>
+  <rect x="434" y="292" width="23" height="26" rx="1.5" fill="#438972"/>
+  <rect x="461" y="292" width="23" height="26" rx="1.5" fill="#146c53"/>
+  <rect x="488" y="292" width="23" height="26" rx="1.5" fill="#d3e4dc"/>
+  <rect x="515" y="292" width="23" height="26" rx="1.5" fill="#b8d1c6"/>
+  <rect x="542" y="292" width="23" height="26" rx="1.5" fill="#93b9aa"/>
+  <rect x="569" y="292" width="23" height="26" rx="1.5" fill="#71a28f"/>
+  <path d="M600 305 H661 L750 191" fill="none" stroke="#a6aeaa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="786" cy="191" r="34" fill="#fff" stroke="#00694e" stroke-width="2"/>
+  <text x="786" y="203" font-size="35" fill="#00694e" text-anchor="middle" font-weight="400">Σ</text>
+  <path d="M821 191 H880" fill="none" stroke="#00694e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g8)"/>
+  <rect x="902" y="173" width="29" height="36" rx="1.5" fill="#d3e4dc"/>
+  <rect x="935" y="173" width="29" height="36" rx="1.5" fill="#b8d1c6"/>
+  <rect x="968" y="173" width="29" height="36" rx="1.5" fill="#93b9aa"/>
+  <rect x="1001" y="173" width="29" height="36" rx="1.5" fill="#71a28f"/>
+  <rect x="1034" y="173" width="29" height="36" rx="1.5" fill="#438972"/>
+  <rect x="1067" y="173" width="29" height="36" rx="1.5" fill="#146c53"/>
+  <text x="515" y="351" font-size="20" fill="#5f6b66" text-anchor="middle" font-weight="400">Level embeddings</text>
+  <text x="786" y="245" font-size="20" fill="#5f6b66" text-anchor="middle" font-weight="400">Sum</text>
+</svg>
+<ul class="object findings" style="left:var(--frame-left);top:539px;width:calc(100% - var(--frame-left) - var(--frame-right));font-size:24px;row-gap:12px;">
+  <li>We represent each clinical code using its ontology path to capture hierarchical information.</li>
+  <li>SMI combines textual semantics with ontology structure by aggregating embeddings along the path.</li>
+</ul>
+<span class="talk-meta section-label">Clinical Representation Learning</span>
+<span class="talk-meta author-role">First &amp; Co-corresponding Author</span>
+<div class="talk-meta reference"><span>Song et al. SMI: Ontology-Grounded Semantic IDs for Hierarchy-Aware Medical Concept Representation. NeurIPS 2026.</span></div>
+<span class="talk-meta page-number">8 / 23</span>
+</section>
+<section class="ppt main page-09" data-page="9" onclick="if (this === Reveal.getCurrentSlide() &amp;&amp; window.getSelection().isCollapsed) Reveal.next()">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">SMI Captures Clinical Concept Relationships</span></h1>
+</div>
+<p class="object" style="left:var(--frame-left);top:139px;width:580px;height:31px;font-size:24px;font-weight:400;color:#1e2b27;white-space:normal;line-height:1.2;">ICD codes by disease category (UMAP)</p>
+<p class="object" style="left:var(--frame-left);top:185px;width:281px;height:21px;font-size:16px;font-weight:400;line-height:1.2;text-align:center;">BioBERT Embedding</p>
+<p class="object" style="left:calc(var(--frame-left) + 286px);top:185px;width:299px;height:21px;font-size:16px;font-weight:400;line-height:1.2;text-align:center;">SMI Embedding (Ours)</p>
+<img class="object" style="left:var(--frame-left);top:207px;width:585px;height:254px;object-fit:cover;object-position:center bottom;" src="assets/media/image4.png" alt="UMAP projections of ICD codes colored by disease category, with BioBERT on the left and SMI on the right."/>
+<div class="relation-panel fragment" data-fragment-index="0" style="position:absolute;left:650px;top:138px;width:548px;height:378px;pointer-events:none;transition:none;">
+<p class="object" style="left:0;top:1px;width:520px;height:31px;font-size:24px;font-weight:400;color:#1e2b27;white-space:normal;line-height:1.2;">One-hop relation prediction accuracy (%)</p>
+<svg xmlns="http://www.w3.org/2000/svg" class="object plot" role="img" aria-label="One-hop relation prediction accuracy (%) for BioBERT and SMI across four adjacent ontology levels." viewBox="0 0 548 335" style="left:0;top:43px;width:548px;height:335px;">
+  <rect x="182.4" y="6" width="13" height="13" rx="0" fill="#a6aeaa"/>
+  <text x="202.4" y="17" font-size="16" fill="#1e2b27" text-anchor="start" font-weight="400">BioBERT</text>
+  <rect x="290.64" y="6" width="13" height="13" rx="0" fill="#00694e"/>
+  <text x="310.64" y="17" font-size="16" fill="#1e2b27" text-anchor="start" font-weight="400">SMI</text>
+  <path d="M55 277.0 H533" fill="none" stroke="#e2e6e4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="282.0" font-size="15" fill="#5f6b66" text-anchor="end" font-weight="400">0</text>
+  <path d="M55 224.9545 H533" fill="none" stroke="#e2e6e4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="229.9545" font-size="15" fill="#5f6b66" text-anchor="end" font-weight="400">25</text>
+  <path d="M55 172.9091 H533" fill="none" stroke="#e2e6e4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="177.9091" font-size="15" fill="#5f6b66" text-anchor="end" font-weight="400">50</text>
+  <path d="M55 120.8636 H309 M352 120.8636 H533" fill="none" stroke="#e2e6e4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="125.8636" font-size="15" fill="#5f6b66" text-anchor="end" font-weight="400">75</text>
+  <path d="M55 68.8182 H236 M279 68.8182 H355 M399 68.8182 H475 M518 68.8182 H533" fill="none" stroke="#e2e6e4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="73.8182" font-size="15" fill="#5f6b66" text-anchor="end" font-weight="400">100</text>
+  <path d="M55 48 V277 H533" fill="none" stroke="#a6aeaa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="71.12" y="99.8373" width="40.63" height="177.1627" rx="0.5" fill="#a6aeaa" data-series="BioBERT" data-category="Level 2 subcategory" data-value="85.1"/>
+  <text class="value" x="91.435" y="92.8373" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">85.1</text>
+  <rect x="117.75" y="68.8182" width="40.63" height="208.1818" rx="0.5" fill="#00694e" data-series="SMI" data-category="Level 2 subcategory" data-value="100.0"/>
+  <text class="value" x="138.065" y="61.8182" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">100.0</text>
+  <text x="114.75" y="299" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">Level 1 → 2</text>
+  <rect x="190.62" y="118.5736" width="40.63" height="158.4264" rx="0.5" fill="#a6aeaa" data-series="BioBERT" data-category="Level 3 CCS group" data-value="76.1"/>
+  <text class="value" x="210.935" y="111.5736" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">76.1</text>
+  <rect x="237.25" y="75.8964" width="40.63" height="201.1036" rx="0.5" fill="#00694e" data-series="SMI" data-category="Level 3 CCS group" data-value="96.6"/>
+  <text class="value" x="257.565" y="68.8964" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">96.6</text>
+  <text x="234.25" y="299" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">Level 2 → 3</text>
+  <rect x="310.12" y="134.8118" width="40.63" height="142.1882" rx="0.5" fill="#a6aeaa" data-series="BioBERT" data-category="Level 4 ICD code" data-value="68.3"/>
+  <text class="value" x="330.435" y="127.8118" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">68.3</text>
+  <rect x="356.75" y="84.2236" width="40.63" height="192.7764" rx="0.5" fill="#00694e" data-series="SMI" data-category="Level 4 ICD code" data-value="92.6"/>
+  <text class="value" x="377.065" y="77.2236" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">92.6</text>
+  <text x="353.75" y="299" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">Level 3 → 4</text>
+  <rect x="429.62" y="155.0055" width="40.63" height="121.9945" rx="0.5" fill="#a6aeaa" data-series="BioBERT" data-category="Level 5 decimal code" data-value="58.6"/>
+  <text class="value" x="449.935" y="148.0055" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">58.6</text>
+  <rect x="476.25" y="94.4245" width="40.63" height="182.5755" rx="0.5" fill="#00694e" data-series="SMI" data-category="Level 5 decimal code" data-value="87.7"/>
+  <text class="value" x="496.565" y="87.4245" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">87.7</text>
+  <text x="473.25" y="299" font-size="16" fill="#1e2b27" text-anchor="middle" font-weight="400">Level 4 → 5</text>
+  <text x="294" y="326" font-size="16" fill="#737373" text-anchor="middle" font-weight="400">Coarser to finer levels</text>
+</svg>
+</div>
+<ul class="object findings" style="left:var(--frame-left);top:552px;width:calc(100% - var(--frame-left) - var(--frame-right));font-size:25px;row-gap:9px;">
+  <li>SMI embeddings reveal clinically meaningful structure, making the representations easier to interpret.</li>
+  <li class="fragment" data-fragment-index="0" style="transition:none;">SMI more accurately captures clinical concept relationships across ontology levels.</li>
+</ul>
+<span class="talk-meta section-label">Clinical Representation Learning</span>
+<span class="talk-meta page-number">9 / 23</span>
+</section>
+<section class="ppt main page-10" data-page="10">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">SMI Improves Downstream Clinical Prediction</span></h1>
+</div>
+<ul class="object findings" style="left:var(--frame-left);top:149px;width:483.7px;height:456px;align-content:center;font-size:25px;line-height:1.32;row-gap:28px;">
+  <li>We compare embeddings from BioBERT and SMI on MIMIC-IV.</li>
+  <li>SMI improves drug recommendation by incorporating biomedical knowledge into clinical representations.</li>
+  <li>SMI also improves the prediction of <strong>98&#160;rare medication codes</strong>, each occurring only <strong>10–20 times</strong> in MIMIC-IV.</li>
+</ul>
+<svg xmlns="http://www.w3.org/2000/svg" class="object plot" role="img" aria-label="MIMIC-IV medication prediction with BioBERT and weighted SMI (SMI-W). Drug recommendation F-score increases from 60.3% to 65.3%. Rare drug prediction Recall@15 increases from 37.6% to 44.2%." viewBox="0 0 641 456" style="right:var(--frame-right);top:149px;width:641px;height:456px;">
+  <rect x="226" y="8" width="15" height="15" fill="#a6aeaa"/>
+  <text x="249" y="23" font-size="21" fill="#1e2b27">BioBERT</text>
+  <rect x="373" y="8" width="15" height="15" fill="#00694e"/>
+  <text x="396" y="23" font-size="21" fill="#1e2b27">SMI</text>
+  <text x="2" y="50" font-size="18" fill="#5f6b66">Score (%)</text>
+  <path d="M45 374 H634" fill="none" stroke="#dde3df" stroke-width="1"/>
+  <text x="34" y="380" font-size="18" text-anchor="end" fill="#5f6b66">0</text>
+  <path d="M45 299 H634" fill="none" stroke="#dde3df" stroke-width="1"/>
+  <text x="34" y="305" font-size="18" text-anchor="end" fill="#5f6b66">20</text>
+  <path d="M45 224 H410 M474 224 H634" fill="none" stroke="#dde3df" stroke-width="1"/>
+  <text x="34" y="230" font-size="18" text-anchor="end" fill="#5f6b66">40</text>
+  <path d="M45 149 H634" fill="none" stroke="#dde3df" stroke-width="1"/>
+  <text x="34" y="155" font-size="18" text-anchor="end" fill="#5f6b66">60</text>
+  <path d="M45 74 H634" fill="none" stroke="#dde3df" stroke-width="1"/>
+  <text x="34" y="80" font-size="18" text-anchor="end" fill="#5f6b66">80</text>
+  <path d="M45 74 V374 H634" fill="none" stroke="#a6aeaa" stroke-width="1.3"/>
+  <rect x="99" y="147.875" width="86" height="226.125" fill="#a6aeaa" data-series="BioBERT embeddings" data-category="Drug rec. (F-score)" data-value="60.3"/>
+  <text class="value" x="142" y="137.875" font-size="23" text-anchor="middle" fill="#1e2b27" stroke="#fff" stroke-width="5" paint-order="stroke">60.3</text>
+  <rect x="195" y="129.125" width="86" height="244.875" fill="#00694e" data-series="SMI-W (BioBERT + ontology)" data-category="Drug rec. (F-score)" data-value="65.3"/>
+  <text class="value" x="238" y="119.125" font-size="23" text-anchor="middle" fill="#1e2b27" stroke="#fff" stroke-width="5" paint-order="stroke">65.3</text>
+  <text class="task" x="190" y="406" text-anchor="middle" font-size="21" fill="#1e2b27">Drug Recommendation</text>
+  <text class="task" x="190" y="433" text-anchor="middle" font-size="20" fill="#5f6b66">(F-score)</text>
+  <rect x="399" y="233" width="86" height="141" fill="#a6aeaa" data-series="BioBERT embeddings" data-category="Rare drugs (Recall@15)" data-value="37.6"/>
+  <text class="value" x="442" y="223" font-size="23" text-anchor="middle" fill="#1e2b27" stroke="#fff" stroke-width="5" paint-order="stroke">37.6</text>
+  <rect x="495" y="208.25" width="86" height="165.75" fill="#00694e" data-series="SMI-W (BioBERT + ontology)" data-category="Rare drugs (Recall@15)" data-value="44.2"/>
+  <text class="value" x="538" y="198.25" font-size="23" text-anchor="middle" fill="#1e2b27" stroke="#fff" stroke-width="5" paint-order="stroke">44.2</text>
+  <text class="task" x="490" y="406" text-anchor="middle" font-size="21" fill="#1e2b27">Rare Drug Prediction</text>
+  <text class="task" x="490" y="433" text-anchor="middle" font-size="20" fill="#5f6b66">(Recall@15)</text>
+</svg>
+<span class="talk-meta section-label">Clinical Representation Learning</span>
+<span class="talk-meta page-number">10 / 23</span>
+</section>
+<section class="ppt main page-11" data-page="11">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Takeaway</span></h1>
+</div>
+<ul class="object findings" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));top:177px;font-size:26.67px;font-weight:400;color:#1e2b27;line-height:1.28;row-gap:30px;">
+  <li>Data-driven representations alone may overlook important clinical concept relationships.</li>
+  <li>Integrating biomedical knowledge helps language models capture hierarchical relationships among clinical concepts.</li>
+  <li>Knowledge-guided representations improve interpretability and downstream clinical prediction.</li>
+</ul>
+<span class="talk-meta section-label">Clinical Representation Learning</span>
+<span class="talk-meta page-number">11 / 23</span>
+</section>
+<section class="ppt main page-12" data-page="12">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Toward Trustworthy AI for Medication Recommendation</span></h1>
+</div>
+<svg class="object plot" viewBox="0 0 1164.8 252" style="left:var(--frame-left);top:168px;width:calc(100% - var(--frame-left) - var(--frame-right));height:252px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traditional models predict medications from patient EHRs but offer limited explanations. LLM-based agents predict medications and provide text explanations. Are these predictions grounded in evidence and verified for safety?">
+<defs><marker id="s12-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="#929e98"/></marker></defs>
+<g transform="translate(0 5)" fill="#fff" stroke="#929e98" stroke-width="1.8">
+  <rect x="39" y="57" width="81" height="94" rx="4"/>
+  <rect x="48" y="66" width="81" height="94" rx="4"/>
+  <rect x="57" y="75" width="81" height="94" rx="4"/>
+  <path d="M77 96 H119 M77 113 H108 M77 130 H119 M77 147 H108" stroke-width="2.2"/>
+  <g fill="#929e98" stroke="none"><circle cx="69" cy="96" r="2.4"/><circle cx="69" cy="113" r="2.4"/><circle cx="69" cy="130" r="2.4"/><circle cx="69" cy="147" r="2.4"/></g>
+</g>
+<g fill="none" stroke="#929e98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M151 123 H217 V50 H283" marker-end="url(#s12-arrow)"/>
+  <path d="M217 123 V196 H283" marker-end="url(#s12-arrow)"/>
+  <rect x="291" y="12" width="322" height="76" rx="5"/>
+  <rect x="291" y="158" width="322" height="76" rx="5" stroke="#00694e" fill="#eef5f1"/>
+  <path d="M613 50 H674" marker-end="url(#s12-arrow)"/>
+  <path d="M613 196 H674" marker-end="url(#s12-arrow)"/>
+</g>
+<g font-size="24" fill="#1e2b27" font-weight="400">
+  <text x="89" y="206" text-anchor="middle">Patient EHRs</text>
+  <text x="452" y="44" text-anchor="middle">Traditional</text>
+  <text x="452" y="71" text-anchor="middle">predictive models</text>
+  <text x="452" y="204" text-anchor="middle" fill="#00694e">LLM-based agents</text>
+  <text x="697" y="42">Predicted medications</text>
+  <text x="697" y="75" fill="#b4232d" font-size="22">Limited explanations</text>
+  <text x="697" y="173"><tspan>Predicted medications</tspan> <tspan x="697" dy="28">with text explanations</tspan></text>
+  <text x="697" y="234" fill="#b4232d" font-size="22">Evidence-grounded? Safety-verified?</text>
+</g>
+</svg>
+<p class="object" style="left:var(--frame-left);right:var(--frame-right);top:493px;font-size:25px;font-weight:700;line-height:1.35;color:#1e2b27;">How can AI ground its predictions, explanations, and safety verification in biomedical evidence?</p>
+<span class="talk-meta section-label">Clinical Decision Support</span>
+<span class="talk-meta page-number">12 / 23</span>
+</section>
+<section class="ppt main page-13" data-page="13" onclick="if (this === Reveal.getCurrentSlide() &amp;&amp; window.getSelection().isCollapsed) Reveal.next()">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">SafeRx-Agent: Explainability and Safety</span></h1>
+</div>
+<svg class="object plot" viewBox="0 0 1164.8 310" style="left:var(--frame-left);top:146px;width:calc(100% - var(--frame-left) - var(--frame-right));height:310px;" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="SafeRx-Agent workflow">
+<defs>
+  <marker id="s13-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#929e98"/></marker>
+  <marker id="s13-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#00694e"/></marker>
+</defs>
+<g role="img" aria-label="Patient EHRs enter the generator. Diagnosis and medication ontologies guide generation. Medication indications guide the generator and critic. The critic reviews candidate drugs and sends revision feedback.">
+  <g fill="#00694e" font-size="22" font-weight="400" text-anchor="middle">
+    <text x="227.5" y="22">Diagnosis &amp;</text>
+    <text x="227.5" y="49">medication ontologies</text>
+    <text x="515" y="35">Medication indications</text>
+  </g>
+  <g stroke="#00694e" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M227.5 62 V121" marker-end="url(#s13-green)"/>
+    <path d="M515 49 V121" marker-end="url(#s13-green)"/>
+    <path d="M515 79 H265 V121" marker-end="url(#s13-green)"/>
+  </g>
+  <g fill="white" stroke="#929e98" stroke-width="1.8">
+    <rect x="38" y="122" width="56" height="72" rx="4"/>
+    <rect x="45" y="129" width="56" height="72" rx="4"/>
+    <rect x="52" y="136" width="56" height="72" rx="4"/>
+    <path d="M66 154 H95 M66 167 H90 M66 180 H95 M66 193 H90" stroke-width="2.1"/>
+    <rect x="151" y="126" width="153" height="77" rx="5" stroke="#00694e"/>
+    <rect x="461" y="126" width="108" height="77" rx="5"/>
+  </g>
+  <g stroke="#929e98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M114 165 H146" marker-end="url(#s13-gray)"/>
+    <path d="M304 165 H456" marker-end="url(#s13-gray)"/>
+    <path d="M515 203 V263 H227.5 V208" stroke-dasharray="6 5" marker-end="url(#s13-gray)"/>
+  </g>
+  <g font-size="24" fill="#1e2b27" font-weight="400" text-anchor="middle">
+    <text x="73" y="238">Patient EHRs</text>
+    <text x="227.5" y="173">Generator</text>
+    <text x="515" y="173">Critic</text>
+  </g>
+  <g font-size="21.33" fill="#1e2b27" font-weight="400" text-anchor="middle">
+    <text x="380" y="123">Candidate</text>
+    <text x="380" y="147">drugs</text>
+    <text x="371" y="291" fill="#666666">Revision feedback</text>
+  </g>
+</g>
+<g class="fragment" data-fragment-index="0" style="transition:none;will-change:auto;" role="img" aria-label="The safety verifier checks revised candidate drugs for drug interactions and contraindications.">
+  <path d="M569 165 H768" stroke="#929e98" stroke-width="2" stroke-linecap="round" marker-end="url(#s13-gray)"/>
+  <g font-size="21.33" fill="#1e2b27" font-weight="400" text-anchor="middle">
+    <text x="668.5" y="123">Revised</text>
+    <text x="668.5" y="147">candidate drugs</text>
+  </g>
+  <g fill="#00694e" font-size="22" font-weight="400" text-anchor="middle">
+    <text x="854" y="22">Drug interactions</text>
+    <text x="854" y="49">&amp; contraindications</text>
+  </g>
+  <path d="M854 62 V121" stroke="#00694e" stroke-width="2" stroke-linecap="round" marker-end="url(#s13-green)"/>
+  <rect x="773" y="126" width="162" height="77" rx="5" fill="white" stroke="#00694e" stroke-width="1.8"/>
+  <g font-size="24" fill="#1e2b27" font-weight="400" text-anchor="middle">
+    <text x="854" y="158">Safety</text>
+    <text x="854" y="186">verifier</text>
+  </g>
+</g>
+<g class="fragment" data-fragment-index="1" style="transition:none;will-change:auto;" role="img" aria-label="The final medication set includes evidence and explanations.">
+  <path d="M935 165 H1017" stroke="#929e98" stroke-width="2" stroke-linecap="round" marker-end="url(#s13-gray)"/>
+  <g fill="white" stroke="#929e98" stroke-width="1.8">
+    <rect x="1024" y="126" width="64" height="77" rx="4"/>
+    <path d="M1037 145 H1075 M1037 159 H1075 M1037 173 H1066 M1037 187 H1066" stroke-width="2.1"/>
+  </g>
+  <g transform="translate(1098 182) rotate(-38)">
+    <rect x="-33" y="-13" width="66" height="26" rx="13" fill="white" stroke="#00694e" stroke-width="2"/>
+    <path d="M0 -13 H-20 A13 13 0 0 0 -20 13 H0 Z" fill="#00694e"/>
+  </g>
+  <g font-size="24" fill="#1e2b27" font-weight="400" text-anchor="middle">
+    <text x="1071" y="231">Medication set</text>
+    <text x="1071" y="258">with evidence</text>
+    <text x="1071" y="285">&amp; explanations</text>
+  </g>
+</g>
+</svg>
+<ul class="object findings" style="left:var(--frame-left);top:493px;width:calc(100% - var(--frame-left) - var(--frame-right));font-size:26.67px;line-height:1.28;row-gap:12px;">
+  <li>The generator uses biomedical knowledge, and the critic reviews and refines candidates.</li>
+  <li class="fragment" data-fragment-index="0" style="transition:none;will-change:auto;">The verifier checks drug interactions and contraindications and removes unsafe candidates.</li>
+  <li class="fragment" data-fragment-index="1" style="transition:none;will-change:auto;">The final output includes medications, supporting evidence, and clinical explanations.</li>
+</ul>
+<span class="talk-meta section-label">Clinical Decision Support</span>
+<span class="talk-meta author-role">Corresponding Author</span>
+<div class="talk-meta reference"><span>Wang et al. A Knowledge-Grounded Multi-Agent Framework for Safe and Explainable Medication Recommendation. EMNLP 2026.</span></div>
+<span class="talk-meta page-number">13 / 23</span>
+</section>
+<section class="ppt main page-15" data-page="15" onclick="if (this === Reveal.getCurrentSlide() &amp;&amp; window.getSelection().isCollapsed) Reveal.next()">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">SafeRx-Agent: Generation and Verification Results</span></h1>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" class="object plot" viewBox="0 0 1164.8 254" style="left:var(--frame-left);top:134px;width:calc(100% - var(--frame-left) - var(--frame-right));height:254px;" role="group" aria-label="SafeRx-Agent generation and verification results">
+  <g role="img" aria-label="Prediction F1 (↑). Direct prompt with indications, general agent, and SafeRx-Agent: 0.319, 0.335, 0.388, respectively.">
+    <text x="0.00" y="23.00" font-size="24" text-anchor="start" fill="#1e2b27" font-weight="400">Prediction F1 (↑)</text>
+    <line x1="48.00" y1="207.00" x2="365.93" y2="207.00" stroke="#dfe4e1" stroke-width="1" />
+    <text x="39.00" y="213.00" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0</text>
+    <line x1="48.00" y1="174.60" x2="365.93" y2="174.60" stroke="#dfe4e1" stroke-width="1" />
+    <text x="39.00" y="180.60" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.1</text>
+    <line x1="48.00" y1="142.20" x2="365.93" y2="142.20" stroke="#dfe4e1" stroke-width="1" />
+    <text x="39.00" y="148.20" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.2</text>
+    <line x1="48.00" y1="109.80" x2="365.93" y2="109.80" stroke="#dfe4e1" stroke-width="1" />
+    <text x="39.00" y="115.80" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.3</text>
+    <line x1="48.00" y1="77.40" x2="178.97" y2="77.40" stroke="#dfe4e1" stroke-width="1" />
+    <line x1="234.97" y1="77.40" x2="365.93" y2="77.40" stroke="#dfe4e1" stroke-width="1" />
+    <text x="39.00" y="83.40" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.4</text>
+    <line x1="48.00" y1="45.00" x2="365.93" y2="45.00" stroke="#dfe4e1" stroke-width="1" />
+    <text x="39.00" y="51.00" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.5</text>
+    <path d="M48.00 45 V207 H365.93" stroke="#9ba7a1" stroke-width="1.2" fill="none" />
+    <rect x="73.49" y="103.64" width="55" height="103.36" fill="#a8b2ac" data-series="F1 before verification" data-category="Direct prompt + indications" data-value="0.319" />
+    <text x="100.99" y="96.64" font-size="19" text-anchor="middle" fill="#1e2b27" font-weight="400" class="value">0.319</text>
+    <text x="100.99" y="227.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">Direct prompt</text>
+    <text x="100.99" y="246.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">+ indications</text>
+    <rect x="179.47" y="98.46" width="55" height="108.54" fill="#a8b2ac" data-series="F1 before verification" data-category="General agent" data-value="0.335" />
+    <text x="206.97" y="91.46" font-size="19" text-anchor="middle" fill="#1e2b27" font-weight="400" class="value">0.335</text>
+    <text x="206.97" y="227.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">General</text>
+    <text x="206.97" y="246.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">agent</text>
+    <rect x="285.44" y="81.29" width="55" height="125.71" fill="#00694e" data-series="F1 before verification" data-category="SafeRx-Agent" data-value="0.388" />
+    <text x="312.94" y="74.29" font-size="19" text-anchor="middle" fill="#1e2b27" font-weight="400" class="value">0.388</text>
+    <text x="312.94" y="227.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">SafeRx-Agent</text>
+  </g>
+  <g class="fragment" data-fragment-index="0" style="transition:none;will-change:auto;" role="img" aria-label="DDI score (↓). Before verification, with DDI-based filtering, and with SafeRx-Agent: 0.6683, 0.5479, 0.3695, respectively.">
+    <text x="394.93" y="23.00" font-size="24" text-anchor="start" fill="#1e2b27" font-weight="400">DDI score (↓)</text>
+    <line x1="442.93" y1="207.00" x2="760.87" y2="207.00" stroke="#dfe4e1" stroke-width="1" />
+    <text x="433.93" y="213.00" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0</text>
+    <line x1="442.93" y1="166.50" x2="760.87" y2="166.50" stroke="#dfe4e1" stroke-width="1" />
+    <text x="433.93" y="172.50" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.2</text>
+    <line x1="442.93" y1="126.00" x2="674.88" y2="126.00" stroke="#dfe4e1" stroke-width="1" />
+    <line x1="740.88" y1="126.00" x2="760.87" y2="126.00" stroke="#dfe4e1" stroke-width="1" />
+    <text x="433.93" y="132.00" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.4</text>
+    <line x1="442.93" y1="85.50" x2="568.90" y2="85.50" stroke="#dfe4e1" stroke-width="1" />
+    <line x1="634.90" y1="85.50" x2="760.87" y2="85.50" stroke="#dfe4e1" stroke-width="1" />
+    <text x="433.93" y="91.50" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.6</text>
+    <line x1="442.93" y1="45.00" x2="760.87" y2="45.00" stroke="#dfe4e1" stroke-width="1" />
+    <text x="433.93" y="51.00" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.8</text>
+    <path d="M442.93 45 V207 H760.87" stroke="#9ba7a1" stroke-width="1.2" fill="none" />
+    <rect x="468.42" y="71.67" width="55" height="135.33" fill="#a8b2ac" data-series="DDI-B" data-category="Before verification" data-value="0.6683" />
+    <text x="495.92" y="64.67" font-size="19" text-anchor="middle" fill="#1e2b27" font-weight="400" class="value">0.6683</text>
+    <text x="495.92" y="227.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">Before</text>
+    <text x="495.92" y="246.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">verification</text>
+    <rect x="574.40" y="96.05" width="55" height="110.95" fill="#a8b2ac" data-series="DDI-B" data-category="Control" aria-label="DDI-based filtering" data-value="0.5479" />
+    <text x="601.90" y="89.05" font-size="19" text-anchor="middle" fill="#1e2b27" font-weight="400" class="value">0.5479</text>
+    <text x="601.90" y="227.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">DDI-based</text>
+    <text x="601.90" y="246.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">filtering</text>
+    <rect x="680.38" y="132.18" width="55" height="74.82" fill="#00694e" data-series="DDI-B" data-category="SafeRx-Agent" data-value="0.3695" />
+    <text x="707.88" y="125.18" font-size="19" text-anchor="middle" fill="#1e2b27" font-weight="400" class="value">0.3695</text>
+    <text x="707.88" y="227.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">SafeRx-Agent</text>
+  </g>
+  <g class="fragment" data-fragment-index="0" style="transition:none;will-change:auto;" role="img" aria-label="Contraindication score (↓). Before verification, with DDI-based filtering, and with SafeRx-Agent: 0.0086, 0.0044, 0.0030, respectively.">
+    <text x="789.87" y="23.00" font-size="24" text-anchor="start" fill="#1e2b27" font-weight="400">Contraindication score (↓)</text>
+    <line x1="849.87" y1="207.00" x2="1155.80" y2="207.00" stroke="#dfe4e1" stroke-width="1" />
+    <text x="840.87" y="213.00" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0</text>
+    <line x1="849.87" y1="174.60" x2="1155.80" y2="174.60" stroke="#dfe4e1" stroke-width="1" />
+    <text x="840.87" y="180.60" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.002</text>
+    <line x1="849.87" y1="142.20" x2="1071.81" y2="142.20" stroke="#dfe4e1" stroke-width="1" />
+    <line x1="1137.81" y1="142.20" x2="1155.80" y2="142.20" stroke="#dfe4e1" stroke-width="1" />
+    <text x="840.87" y="148.20" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.004</text>
+    <line x1="849.87" y1="109.80" x2="1155.80" y2="109.80" stroke="#dfe4e1" stroke-width="1" />
+    <text x="840.87" y="115.80" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.006</text>
+    <line x1="849.87" y1="77.40" x2="1155.80" y2="77.40" stroke="#dfe4e1" stroke-width="1" />
+    <text x="840.87" y="83.40" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.008</text>
+    <line x1="849.87" y1="45.00" x2="867.86" y2="45.00" stroke="#dfe4e1" stroke-width="1" />
+    <line x1="933.86" y1="45.00" x2="1155.80" y2="45.00" stroke="#dfe4e1" stroke-width="1" />
+    <text x="840.87" y="51.00" font-size="17" text-anchor="end" fill="#58665f" font-weight="400">0.010</text>
+    <path d="M849.87 45 V207 H1155.80" stroke="#9ba7a1" stroke-width="1.2" fill="none" />
+    <rect x="873.36" y="67.68" width="55" height="139.32" fill="#a8b2ac" data-series="Contra-B" data-category="Before verification" data-value="0.0086" />
+    <text x="900.86" y="60.68" font-size="19" text-anchor="middle" fill="#1e2b27" font-weight="400" class="value">0.0086</text>
+    <text x="900.86" y="227.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">Before</text>
+    <text x="900.86" y="246.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">verification</text>
+    <rect x="975.33" y="135.72" width="55" height="71.28" fill="#a8b2ac" data-series="Contra-B" data-category="Control" aria-label="DDI-based filtering" data-value="0.0044" />
+    <text x="1002.83" y="128.72" font-size="19" text-anchor="middle" fill="#1e2b27" font-weight="400" class="value">0.0044</text>
+    <text x="1002.83" y="227.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">DDI-based</text>
+    <text x="1002.83" y="246.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">filtering</text>
+    <rect x="1077.31" y="158.40" width="55" height="48.60" fill="#00694e" data-series="Contra-B" data-category="SafeRx-Agent" data-value="0.0030" />
+    <text x="1104.81" y="151.40" font-size="19" text-anchor="middle" fill="#1e2b27" font-weight="400" class="value">0.0030</text>
+    <text x="1104.81" y="227.00" font-size="16.5" text-anchor="middle" fill="#1e2b27" font-weight="400">SafeRx-Agent</text>
+  </g>
+</svg>
+<ul class="object findings" style="left:var(--frame-left);top:438px;width:calc(100% - var(--frame-left) - var(--frame-right));font-size:25.3px;line-height:1.15;row-gap:8px;">
+  <li>We evaluate SafeRx-Agent on MIMIC-IV using the same LLM backbone.</li>
+  <li>SafeRx-Agent improves prediction accuracy over LLM and agent baselines.</li>
+  <li class="fragment" data-fragment-index="0" style="transition:none;will-change:auto;">SafeRx-Agent has lower DDI and contraindication scores than no verification or DDI-based filtering.</li>
+</ul>
+<span class="talk-meta section-label">Clinical Decision Support</span>
+<span class="talk-meta page-number">14 / 23</span>
+</section>
+<section class="ppt main saferx-takeaways" data-page="saferx-takeaways">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Takeaway</span></h1>
+</div>
+<ul class="object findings" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));top:177px;font-size:26.67px;font-weight:400;color:#1e2b27;line-height:1.28;row-gap:30px;">
+  <li>LLMs can generate clinical decisions and explanations, but these outputs are not necessarily supported by biomedical evidence.</li>
+  <li>Integrating biomedical knowledge improves medication prediction accuracy.</li>
+  <li>Our knowledge-grounded agent system provides evidence-grounded explanations and reduces documented safety risks.</li>
+</ul>
+<span class="talk-meta section-label">Clinical Decision Support</span>
+<span class="talk-meta page-number">15 / 23</span>
+</section>
+<section class="ppt main page-16" data-page="16">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Trustworthy AI for Healthcare</span></h1>
+</div>
+<div class="object" style="left:var(--frame-left);right:var(--frame-right);top:151px;display:grid;row-gap:52px;color:#1e2b27;">
+  <div class="agenda-topic">
+    <p role="heading" aria-level="2" style="font-size:27px;line-height:1.2;font-weight:700;margin:0 0 8px;white-space:normal;">1. Risk Control for LLM Outputs</p>
+    <p style="font-size:26.67px;line-height:1.28;font-weight:400;white-space:normal;text-wrap:wrap;">Develop statistical algorithms to quantify and control the risks of LLM-generated outputs. <span style="white-space:nowrap">(Recent work: CSC, NeurIPS 2026)</span></p>
+  </div>
+  <div class="agenda-topic">
+    <p role="heading" aria-level="2" style="font-size:27px;line-height:1.2;font-weight:700;margin:0 0 8px;white-space:normal;">2. Error Auditing for AI Agents</p>
+    <p style="font-size:26.67px;line-height:1.28;font-weight:400;white-space:normal;text-wrap:wrap;">Develop methods to detect, localize, and categorize errors in multi-agent systems.</p>
+  </div>
+  <div class="agenda-topic">
+    <p role="heading" aria-level="2" style="font-size:27px;line-height:1.2;font-weight:700;margin:0 0 8px;white-space:normal;">3. Temporal Biomedical Knowledge</p>
+    <p style="font-size:26.67px;line-height:1.28;font-weight:400;white-space:normal;text-wrap:wrap;">Model how biomedical knowledge evolves over time, enabling AI to identify outdated evidence and make clinical decisions based on temporally relevant biomedical evidence.</p>
+  </div>
+</div>
+<span class="talk-meta section-label">Research Agenda</span>
+<span class="talk-meta page-number">16 / 23</span>
+</section>
+<section class="ppt main page-18" data-page="18">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="white-space:nowrap;text-align:left;font-size:42px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42px;font-weight:700;">Extending Knowledge-Guided AI to Biomedical Discovery</span></h1>
+</div>
+<div class="object" style="left:var(--frame-left);right:var(--frame-right);top:151px;display:grid;row-gap:36px;font-size:26.67px;font-weight:400;color:#000;">
+  <div class="agenda-topic">
+    <p role="heading" aria-level="2" style="font-size:27px;line-height:1.2;font-weight:700;margin:0 0 15px;color:#1e2b27;white-space:normal;">Clinical Translation</p>
+    <p style="line-height:1.32;white-space:normal;text-wrap:pretty;">Building on my prior experience working in hospital settings, I aim to collaborate with clinicians at Stony Brook Medicine to translate knowledge-guided AI methods into real-world clinical applications.</p>
+  </div>
+  <div class="agenda-topic">
+    <p role="heading" aria-level="2" style="font-size:27px;line-height:1.2;font-weight:700;margin:0 0 15px;color:#1e2b27;white-space:normal;">Drug Discovery</p>
+    <ul class="findings" style="margin:0;line-height:1.28;row-gap:17px;">
+      <li>Knowledge-guided scientific hypothesis generation.</li>
+      <li>Drug synergy prediction and combination discovery.</li>
+    </ul>
+  </div>
+</div>
+<span class="talk-meta section-label">Research Agenda</span>
+<span class="talk-meta page-number">17 / 23</span>
+</section>
+<section class="ppt main page-19" data-page="19">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="white-space:nowrap;text-align:left;font-size:42px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42px;font-weight:700;">Research and Collaboration Opportunities at Stony Brook</span></h1>
+</div>
+<div class="object" style="left:var(--frame-left);right:var(--frame-right);top:136px;display:grid;row-gap:18px;font-size:26.67px;font-weight:400;color:#000;">
+  <div class="agenda-topic">
+    <p role="heading" aria-level="2" style="font-size:27px;line-height:1.2;font-weight:700;margin:0 0 8px;color:#1e2b27;white-space:normal;">AI and Engineering Research Initiatives</p>
+    <ul class="findings" style="margin:0;line-height:1.28;row-gap:5px;">
+      <li>AI Center for Precision Medicine (AIPM)</li>
+      <li>AI Innovation Institute (AI3)</li>
+      <li>Institute for Engineering-Driven Medicine (IEDM)</li>
+    </ul>
+  </div>
+  <div class="agenda-topic">
+    <p role="heading" aria-level="2" style="font-size:27px;line-height:1.2;font-weight:700;margin:0 0 8px;color:#1e2b27;white-space:normal;">Interdisciplinary Collaboration</p>
+    <ul class="findings" style="margin:0;line-height:1.28;row-gap:5px;">
+      <li>Department of Computer Science</li>
+      <li>Renaissance School of Medicine and Stony Brook Medicine</li>
+      <li>Institute of Chemical Biology &amp; Drug Discovery (ICB&amp;DD)</li>
+      <li>Brookhaven National Laboratory (BNL)</li>
+    </ul>
+  </div>
+  <div class="agenda-topic">
+    <p role="heading" aria-level="2" style="font-size:27px;line-height:1.2;font-weight:700;margin:0 0 8px;color:#1e2b27;white-space:normal;">Clinical Research and Translation</p>
+    <ul class="findings" style="margin:0;line-height:1.28;row-gap:5px;">
+      <li>Long Island Network for Clinical and Translational Science (LINCATS)</li>
+      <li>Research Data Warehouse (RDW)</li>
+    </ul>
+  </div>
+</div>
+<span class="talk-meta section-label">Research Agenda</span>
+<span class="talk-meta page-number">18 / 23</span>
+</section>
+<section class="ppt main teaching-20" data-page="teaching-20">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Course Development</span></h1>
+</div>
+<p class="object" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));top:142px;font-size:29px;line-height:1.24;white-space:normal;">I <strong style="color:#000;font-weight:700;">developed three new AI courses</strong> at Ohio University.</p>
+<table class="object evidence" aria-label="Three new AI courses I developed at Ohio University" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));top:238px;font-size:24px;">
+  <colgroup><col style="width:19%"/><col style="width:40%"/><col style="width:23%"/><col style="width:18%"/></colgroup>
+  <thead><tr><th scope="col" style="text-align:left;font-size:22px;padding:12px 8px;">Course</th><th scope="col" style="text-align:left;font-size:22px;padding:12px 8px;">Title</th><th scope="col" style="text-align:left;font-size:22px;padding:12px 8px;">Level</th><th scope="col" style="text-align:left;font-size:22px;padding:12px 8px;">Term</th></tr></thead>
+  <tbody>
+    <tr><td style="text-align:left;padding:26px 8px;color:#00694e;font-weight:700;">AI 3300</td><td style="text-align:left;padding:26px 8px;">Statistical Learning</td><td style="text-align:left;padding:26px 8px;">Undergraduate</td><td style="text-align:left;padding:26px 8px;">Spring 2026</td></tr>
+    <tr><td style="text-align:left;padding:26px 8px;color:#00694e;font-weight:700;">AI 4010/5010</td><td style="text-align:left;padding:26px 8px;">Foundations of Deep Learning</td><td style="text-align:left;padding:26px 8px;">Undergraduate<br/>and graduate</td><td style="text-align:left;padding:26px 8px;">Fall 2025<br/>Fall 2026</td></tr>
+    <tr><td style="text-align:left;padding:26px 8px;color:#00694e;font-weight:700;">CS 4900/5900</td><td style="text-align:left;padding:26px 8px;">Artificial Intelligence for Healthcare</td><td style="text-align:left;padding:26px 8px;">Undergraduate<br/>and graduate</td><td style="text-align:left;padding:26px 8px;">Spring 2027</td></tr>
+  </tbody>
+</table>
+<span class="talk-meta section-label">Teaching</span>
+<span class="talk-meta page-number">19 / 23</span>
+</section>
+<section class="ppt main teaching-21" data-page="teaching-21">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Teaching Philosophy</span></h1>
+</div>
+<ul class="object findings" style="left:var(--frame-left);right:var(--frame-right);top:157px;row-gap:33px;font-size:29px;line-height:1.32;font-weight:400;color:#000;">
+  <li>I connect theoretical concepts with clinical applications, such as using RNN to predict patient-level mortality.</li>
+  <li>I promote interactive learning through small-group discussions and collaborative problem-solving.</li>
+  <li>I emphasize the ethical use of AI by teaching students to verify the accuracy and validity of AI-generated content and maintain academic integrity.</li>
+  <li>I encourage students to use AI tools and provide the resources they need to undertake more ambitious projects and solve real-world problems.</li>
+</ul>
+<span class="talk-meta section-label">Teaching</span>
+<span class="talk-meta page-number">20 / 23</span>
+</section>
+<section class="ppt main teaching-22" data-page="teaching-22">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="white-space:nowrap;text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Teaching Evaluations and Contributions</span></h1>
+</div>
+<p class="object" role="heading" aria-level="2" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));white-space:normal;top:122px;font-size:27px;font-weight:700;line-height:1.2;color:#111;">Teaching Evaluation</p>
+<table class="object evidence" aria-label="Teaching evaluation ratings and department mean" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));top:159px;font-size:22px;line-height:1.17;table-layout:fixed;border-collapse:collapse;">
+  <colgroup><col style="width:55%"/><col style="width:16%"/><col style="width:29%"/></colgroup>
+  <thead><tr><th scope="col" style="text-align:left;padding:3px 0 5px;">Evaluation Metric</th><th scope="col" style="text-align:center;padding:3px 0 5px;">My Rating</th><th scope="col" style="text-align:center;padding:3px 0 5px;">Department Mean</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" style="text-align:left;padding:3.5px 0;border-bottom:1px solid #dde3df;font-weight:400;">Instructor Evaluation</th><td style="text-align:center;padding:3.5px 0;border-bottom:1px solid #dde3df;font-weight:400;">3.88 / 5</td><td style="text-align:center;padding:3.5px 0;border-bottom:1px solid #dde3df;font-weight:400;">Not reported separately</td></tr>
+    <tr><th scope="row" style="text-align:left;padding:3.5px 0;border-bottom:1px solid #9aa7a1;font-weight:400;">Course Evaluation</th><td style="text-align:center;padding:3.5px 0;border-bottom:1px solid #9aa7a1;font-weight:400;">4.83 / 5</td><td style="text-align:center;padding:3.5px 0;border-bottom:1px solid #9aa7a1;font-weight:400;">Not reported separately</td></tr>
+    <tr><th scope="row" style="text-align:left;padding:3.5px 0;border-bottom:0;font-weight:700;">Combined Evaluation (+1.05 points)</th><td style="text-align:center;padding:3.5px 0;border-bottom:0;font-weight:700;">4.29 / 5</td><td style="text-align:center;padding:3.5px 0;border-bottom:0;font-weight:700;">3.24 / 5</td></tr>
+  </tbody>
+</table>
+<div class="object" style="left:var(--frame-left);right:var(--frame-right);top:310px;display:grid;row-gap:18px;font-size:24px;font-weight:400;line-height:1.22;white-space:normal;">
+  <div>
+    <p role="heading" aria-level="2" style="font-size:27px;font-weight:700;line-height:1.2;color:#111;margin:0 0 7px;">Department-Level AI Curriculum Development</p>
+    <ul class="findings" style="margin:0;line-height:1.22;row-gap:7px;">
+      <li>I contribute to the development of Ohio University's AI major and minor programs.</li>
+      <li>I developed three new AI courses: Statistical Learning, Foundations of Deep Learning, and Artificial Intelligence for Healthcare.</li>
+    </ul>
+  </div>
+  <div>
+    <p role="heading" aria-level="2" style="font-size:27px;font-weight:700;line-height:1.2;color:#111;margin:0 0 7px;">University-Wide AI Education</p>
+    <p style="line-height:1.22;margin:0 0 7px;">Human-first AI Initiative Faculty Fellow (2026–2027)</p>
+    <ul class="findings" style="margin:0;line-height:1.22;row-gap:7px;">
+      <li>I review six courses across disciplines to support AI integration in teaching.</li>
+      <li>I lead work on <em style="font-style:italic;">AI and Academic Integrity</em>, focusing on responsible use of AI-generated content in student work.</li>
+    </ul>
+  </div>
+</div>
+<span class="talk-meta section-label">Teaching</span>
+<span class="talk-meta page-number">21 / 23</span>
+</section>
+<section class="ppt main teaching-23" data-page="teaching-23">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Research Mentoring</span></h1>
+</div>
+<p class="object" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));white-space:normal;text-align:justify;text-align-last:left;line-height:1.25;top:124px;font-size:26px;">I have experience mentoring students at different stages of their academic careers, including <span style="white-space:nowrap;">two PhD students</span>, several master’s research assistants, and undergraduate students.</p>
+<p class="object" role="heading" aria-level="2" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));white-space:normal;color:#111;font-size:29px;font-weight:700;line-height:1.2;top:211px;">Selected Mentoring Outcomes</p>
+<ul class="object findings" style="left:var(--frame-left);right:var(--frame-right);top:258px;row-gap:11px;font-size:24px;line-height:1.25;">
+  <li>Kevin Li — Master’s student at Northwestern University · First author of an IEEE BIBM paper</li>
+  <li>Lia Shen — PhD admission in Quantitative and Computational Biology at USC · NeurIPS coauthor</li>
+  <li>Haoran Xu — PhD admission in Computer Science at the University of Oklahoma · NeurIPS coauthor</li>
+  <li>I advised an undergraduate team that won <a href="https://lnkd.in/p/gseFCj6w" target="_blank" rel="noopener noreferrer" aria-label="Second place for Vale — Dhruv Patel’s LinkedIn post (opens in a new tab)" title="Second place for Vale — Dhruv Patel’s LinkedIn post" style="color:#00694e;font-weight:400;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;">second place ↗</a> for its multi-agent AI platform in an Engineering &amp; Technology session at the 2026 Ohio University Student Expo.</li>
+</ul>
+<p class="object" role="heading" aria-level="2" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));white-space:normal;color:#111;font-size:29px;font-weight:700;line-height:1.2;top:465px;">From Guided Research to Independence</p>
+<ol class="object" style="left:var(--frame-left);right:var(--frame-right);top:512px;padding-left:33px;display:grid;row-gap:13px;list-style:decimal;font-size:24px;line-height:1.25;white-space:normal;text-align:left;">
+  <li>Guided Research — Break complex projects into manageable tasks and set clear milestones.</li>
+  <li>Collaborative Research — Develop ideas, design experiments, and interpret results together.</li>
+  <li>Independent Research — Formulate research questions and lead independent projects.</li>
+</ol>
+<span class="talk-meta section-label">Teaching</span>
+<span class="talk-meta page-number">22 / 23</span>
+</section>
+<section class="ppt main teaching-24" data-page="teaching-24">
+<div data-source="2" data-name="Title 1" class="object box middle" style="left:57.6px;top:30.72px;width:1164.77px;height:86.4px;padding:0.00px 0.00px 0.00px 0.00px;background:transparent;border:none;">
+<h1 style="text-align:left;font-size:42.67px;margin:0 0 0.00px 0.00px;--indent:0.00px;"><span style="color:#1E2B27;font-size:42.67px;font-weight:700;">Teaching at Stony Brook</span></h1>
+</div>
+<table class="object evidence" aria-label="Graduate courses at Stony Brook by teaching area" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));top:124px;font-size:23px;table-layout:fixed;border-collapse:collapse;">
+  <colgroup><col style="width:30%"/><col style="width:17%"/><col style="width:53%"/></colgroup>
+  <thead><tr><th scope="col" style="text-align:left;padding:10px 0;">Area</th><th scope="col" style="text-align:left;padding:10px 0;">Course</th><th scope="col" style="text-align:left;padding:10px 0;">Course Title</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" style="text-align:left;vertical-align:middle;padding:0 23px 0 0;line-height:1.28;color:#111;font-weight:700;text-wrap:balance;border-bottom:1px solid #c3cfc9;">Statistics and Data Science</th><th scope="row" style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #e6ece9;white-space:nowrap;color:#111;font-weight:400;">BMI 540</th><td style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #e6ece9;">Statistical Methods in Biomedical Informatics</td></tr>
+    <tr><th scope="row" style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #c3cfc9;white-space:nowrap;color:#111;font-weight:400;">BMI 520</th><td style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #c3cfc9;">Data Analytics and Software Stacks</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" style="text-align:left;vertical-align:middle;padding:0 23px 0 0;line-height:1.28;color:#111;font-weight:700;text-wrap:balance;border-bottom:1px solid #c3cfc9;">Computer Science and Software Development</th><th scope="row" style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #e6ece9;white-space:nowrap;color:#111;font-weight:400;">BMI 503</th><td style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #e6ece9;">Computer Science for Biomedical Informatics</td></tr>
+    <tr><th scope="row" style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #c3cfc9;white-space:nowrap;color:#111;font-weight:400;">BMI 530</th><td style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #c3cfc9;">Software Development in Biomedical Informatics</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" style="text-align:left;vertical-align:middle;padding:0 23px 0 0;line-height:1.28;color:#111;font-weight:700;text-wrap:balance;border-bottom:0;">Special Topics and Advanced Courses</th><th scope="row" style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #e6ece9;white-space:nowrap;color:#111;font-weight:400;">BMI 595 / 695</th><td style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:1px solid #e6ece9;">Special Topics in Biomedical Informatics</td></tr>
+    <tr><th scope="row" style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:0;white-space:nowrap;color:#111;font-weight:400;">BMI 620</th><td style="text-align:left;padding:12px 0;vertical-align:middle;border-bottom:0;">Advanced Topics in Clinical Informatics</td></tr>
+  </tbody>
+</table>
+<p class="object" role="heading" aria-level="2" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));top:496px;font-size:28px;font-weight:700;line-height:1.2;color:#111;">Proposed Graduate Course</p>
+<p class="object" style="left:var(--frame-left);width:calc(100% - var(--frame-left) - var(--frame-right));top:536px;font-size:24px;line-height:1.26;white-space:normal;text-align:justify;text-align-last:left;">Drawing on my clinical AI research, I propose a graduate course in <a href="https://ziyangs.github.io/teaching/CS4900/index.html" target="_self" rel="noopener noreferrer" style="font-weight:700;color:#00694e;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;">AI for Healthcare</a>.</p>
+<p class="object" style="left:var(--frame-left);right:var(--frame-right);top:570px;font-size:24px;line-height:1.26;white-space:normal;">Students would learn to apply cutting-edge methods in natural language processing, computer vision, knowledge graphs, multimodal AI, and trustworthy AI to clinical problems.</p>
+<span class="talk-meta section-label">Teaching</span>
+<span class="talk-meta page-number">23 / 23</span>
+</section>
+</div></div>
+<script src="assets/reveal.js"></script>
+<script src="assets/notes.js"></script>
+<script>
+// Extend the bundled overview. Its tiles already handle SVG IDs, notes and Reveal's vertical backups.
+(() => {
+  // Keep the horizontal/vertical slide indices intact, even on narrow screens.
+  Reveal.configure({scrollActivationWidth:0});
+  const deck = document.querySelector('.reveal');
+  const slides = deck.querySelector('.slides');
+  const trigger = deck.querySelector('.all-slides');
+  const params = new URLSearchParams(location.search);
+  let panel, tiles, close;
+  function syncTrigger() {
+    // The offline PNG/PDF renderer uses a zero-margin, edge-to-edge canvas.
+    trigger.hidden = Reveal.getConfig().margin === 0 || params.has('receiver') || params.has('print-pdf');
+  }
+  deck.addEventListener('ready', syncTrigger);
+  deck.addEventListener('resize', syncTrigger);
+
+  function groupTiles() {
+    panel = deck.querySelector('.ov-grid');
+    tiles = [...panel.querySelectorAll('.ov-t')];
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', 'All slides');
+    const bar = document.createElement('div');
+    bar.className = 'ov-toolbar';
+    bar.innerHTML = '<strong>All slides</strong><span>Select a slide to jump · Esc to return</span>' +
+      '<button type="button" aria-label="Close overview">×</button>';
+    close = bar.querySelector('button');
+    const groups = document.createElement('div');
+    groups.className = 'ov-groups';
+    const scale = new ResizeObserver(entries => {
+      for (const {target, contentRect} of entries)
+        if (contentRect.width) target.style.setProperty('--k', contentRect.width / Reveal.getConfig().width);
+    });
+    let group;
+    for (const [i, tile] of tiles.entries()) {
+      const label = tile.querySelector('.section-label')?.textContent.trim() || 'Introduction';
+      if (group?.getAttribute('aria-label') !== label) {
+        group = document.createElement('div');
+        group.className = 'ov-g';
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', label);
+        const heading = document.createElement('div');
+        heading.setAttribute('role', 'heading');
+        heading.setAttribute('aria-level', '2');
+        heading.className = 'ov-h';
+        heading.textContent = label;
+        group.append(heading);
+        groups.append(group);
+      }
+      const preview = tile.querySelector('.ov-s');
+      preview.inert = true;
+      preview.setAttribute('aria-hidden', 'true');
+      scale.observe(preview);
+      const heading = preview.querySelector('h1, h2')?.cloneNode(true);
+      heading?.querySelectorAll('br').forEach(br => br.replaceWith(' '));
+      const title = heading?.textContent.trim() || label;
+      const number = document.createElement('b');
+      number.textContent = String(i + 1);
+      tile.querySelector('.ov-cap').replaceChildren(number, ' ' + title);
+      tile.setAttribute('role', 'button');
+      tile.setAttribute('aria-label', number.textContent + ' ' + title);
+      tile.tabIndex = 0;
+      group.append(tile);
+      group.style.setProperty('--count', group.childElementCount - 1);
+    }
+    panel.replaceChildren(bar, groups);
+    panel.addEventListener('click', e => {
+      if (e.target.closest('.ov-t, .ov-toolbar button')) dismiss();
+    });
+    // Keep touch scrolling within the grid instead of swiping the presentation behind it.
+    for (const type of ['touchstart', 'touchmove', 'touchend'])
+      panel.addEventListener(type, event => event.stopPropagation(), {passive:true});
+  }
+
+  function open() {
+    OVERVIEW.show();
+    if (!panel) groupTiles();
+    slides.inert = trigger.inert = true;
+    trigger.setAttribute('aria-expanded', 'true');
+    panel.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    const current = panel.querySelector('.ov-sel');
+    current.setAttribute('aria-current', 'page');
+    current.focus({preventScroll:true});
+    current.scrollIntoView({block:'center'});
+  }
+  function dismiss() {
+    OVERVIEW.hide();
+    slides.inert = trigger.inert = false;
+    trigger.setAttribute('aria-expanded', 'false');
+  }
+  trigger.addEventListener('click', open);
+
+  // Intercept the original fixed six-column shortcuts before overview.js.
+  window.addEventListener('keydown', e => {
+    if (e.target.matches?.('input, textarea, select, [contenteditable]')) return;
+    const showing = panel?.classList.contains('on');
+    const toggle = e.key === 'Escape' || e.key.toLowerCase() === 'o';
+    const activate = e.key === 'Enter' || e.key === ' ';
+    if (!showing && !toggle && !(activate && e.target === trigger)) return;
+    e.stopImmediatePropagation();
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Tab' && showing) {
+      if (e.shiftKey && e.target === close) { e.preventDefault(); tiles.at(-1).focus(); }
+      if (!e.shiftKey && e.target === tiles.at(-1)) { e.preventDefault(); close.focus(); }
+      return;
+    }
+    e.preventDefault();
+    if (!showing) { if (!trigger.hidden && !e.repeat) open(); return; }
+    if (toggle) { if (!e.repeat) dismiss(); return; }
+    if (activate) {
+      if (!e.repeat && panel.contains(document.activeElement)) document.activeElement.click();
+      return;
+    }
+    const i = tiles.indexOf(document.activeElement);
+    if (e.key === 'Home') tiles[0].focus();
+    if (e.key === 'End') tiles.at(-1).focus();
+    if (e.key === 'ArrowLeft') tiles[Math.max(0, i-1)].focus();
+    if (e.key === 'ArrowRight') tiles[Math.min(tiles.length-1, i+1)].focus();
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      if (i < 0) return tiles[0].focus();
+      const {top, left} = tiles[i].getBoundingClientRect();
+      const direction = e.key === 'ArrowDown' ? 1 : -1;
+      const options = tiles.map(tile => ({tile, rect:tile.getBoundingClientRect()}))
+        .filter(({rect}) => direction * (rect.top - top) > 1)
+        .sort((a,b) => direction * (a.rect.top - b.rect.top) ||
+          Math.abs(a.rect.left - left) - Math.abs(b.rect.left - left));
+      options[0]?.tile.focus();
+    }
+  }, true);
+})();
+</script>
+<script src="assets/overview.js"></script>
+<script src="assets/check.js"></script>
+<script src="assets/cover-option-c.js"></script>
+<script src="assets/faculty.js"></script>
+</body>
+</html>

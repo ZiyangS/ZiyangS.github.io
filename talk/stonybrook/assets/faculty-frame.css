@@ -1,0 +1,37 @@
+/* Furniture is independent of the original 1280 × 720 slide contents. */
+.reveal .slides section {
+  --frame-left: 64px;
+  --frame-right: 64px;
+}
+.reveal .slides section.ppt {
+  --frame-left: 57.6px;
+  --frame-right: 57.6px;
+}
+.reveal .slides section .talk-meta {
+  position: absolute;
+  box-sizing: border-box;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 400 18px/22px Arial, "Liberation Sans", sans-serif;
+  color: #737373;
+  text-align: left;
+  text-transform: none;
+  text-decoration: none;
+  letter-spacing: normal;
+  background: transparent;
+  white-space: normal;
+  text-shadow: none;
+}
+.talk-meta.section-label, .talk-meta.author-role { top: 14px }
+.talk-meta.section-label, .talk-meta.page-number { left: var(--frame-left) }
+.talk-meta.author-role, .talk-meta.reference { right: var(--frame-right) }
+.talk-meta.reference, .talk-meta.page-number { bottom: 25px }
+.reveal .slides section .talk-meta.reference {
+  max-width: calc(100% - var(--frame-left) - var(--frame-right) - 114px);
+  text-align: right;
+  text-wrap: pretty;
+}
+.talk-meta.reference > span { display: block }
+.talk-meta.project-role { left: var(--role-x); top: var(--role-y) }

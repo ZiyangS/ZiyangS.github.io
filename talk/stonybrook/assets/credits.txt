@@ -1,0 +1,21 @@
+# ZiyangSong_Ohio_Presentation_Style
+
+## Sources
+
+Zhiqian Chen (RIT) designed the BIBM slides, drawing helpers, interactive demonstrations,
+overview and layout checks. This OHIO adaptation keeps their attribution and pinned sources.
+
+Reveal.js 5.1.0 by Hakim El Hattab and contributors is MIT licensed. See assets/LICENSE.
+ET Book is by Edward Tufte and collaborators. Ohio University owns the OHIO mark.
+
+- [LICENSE](https://github.com/hakimel/reveal.js/blob/6b8c64ffa8fddd9ed4bcd92bcfd37b67ba410244/LICENSE)
+- [build.py](https://github.com/aquastar/talks/blob/785f67d74973e0cf659a5aa8e5be6a5ceaf34767/koopman-seizure/2026-12-02-bibm-dallas/src/build.py)
+- [etbook-bold-lf.woff](https://github.com/aquastar/talks/blob/785f67d74973e0cf659a5aa8e5be6a5ceaf34767/music-to-brain/shared/fonts/etbook-bold-lf.woff)
+- [etbook-italic.woff](https://github.com/aquastar/talks/blob/785f67d74973e0cf659a5aa8e5be6a5ceaf34767/music-to-brain/shared/fonts/etbook-italic.woff)
+- [etbook-roman-lf.woff](https://github.com/aquastar/talks/blob/785f67d74973e0cf659a5aa8e5be6a5ceaf34767/music-to-brain/shared/fonts/etbook-roman-lf.woff)
+- [notes.js](https://github.com/hakimel/reveal.js/blob/6b8c64ffa8fddd9ed4bcd92bcfd37b67ba410244/plugin/notes/notes.js)
+- [orphan_check.js](https://github.com/aquastar/talks/blob/785f67d74973e0cf659a5aa8e5be6a5ceaf34767/music-to-brain/2026-12-bibm-dallas/tools/orphan_check.js)
+- [overlap_check.js](https://github.com/aquastar/talks/blob/785f67d74973e0cf659a5aa8e5be6a5ceaf34767/music-to-brain/2026-12-bibm-dallas/tools/overlap_check.js)
+- [overview.js](https://github.com/aquastar/talks/blob/785f67d74973e0cf659a5aa8e5be6a5ceaf34767/koopman-seizure/2026-12-02-bibm-dallas/overview.js)
+- [reveal.css](https://github.com/hakimel/reveal.js/blob/6b8c64ffa8fddd9ed4bcd92bcfd37b67ba410244/dist/reveal.css)
+- [reveal.js](https://github.com/hakimel/reveal.js/blob/6b8c64ffa8fddd9ed4bcd92bcfd37b67ba410244/dist/reveal.js)

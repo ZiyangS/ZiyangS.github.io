@@ -1,0 +1,29 @@
+/* The Ohio base theme handles the deck. The v8 source uses a white,
+   Arial-based scientific layout. Scope these overrides to imports. */
+html.v8, html.v8 body, html.v8 .reveal-viewport { background:#fff !important }
+.reveal .slides .ppt, .ppt { font-family:Arial,"Liberation Sans",sans-serif; color:#1e2b27; text-align:left; background:white }
+.ppt .object { position:absolute; margin:0; padding:0; box-sizing:border-box }
+.ppt .box { display:flex; flex-direction:column; justify-content:center }
+.ppt .box.top { justify-content:flex-start }
+.ppt .box.bottom { justify-content:flex-end }
+.ppt p,.ppt h1 { flex:none; position:relative; margin:0; padding:0; white-space:pre-wrap; font:inherit; line-height:1.14; letter-spacing:normal; text-transform:none; text-wrap:wrap }
+.ppt [data-bullet]::before { content:attr(data-bullet); position:absolute; left:var(--indent); font-size:.86em; top:.06em }
+.ppt img.object { max-width:none; max-height:none; box-shadow:none; border:0 }
+.ppt table { table-layout:fixed; border-spacing:0; border-collapse:collapse }
+.ppt table :is(th,td) { vertical-align:middle; border:0; font-weight:normal; padding:0 }
+.ppt .diagram,.ppt .plot { overflow:hidden; max-width:none; max-height:none }
+.ppt .plot text { font-family:Arial,"Liberation Sans",sans-serif }
+.ppt .diagram { inset:0; pointer-events:none; width:1280px; height:720px }
+.ppt .notes { display:none }
+.reveal section.cover.starter .cv-left {width:1080px}
+.reveal section.cover.starter .cv-big {font-size:68px;line-height:1.12;margin:8px 0}
+/* Fit the footer and time labels to real text widths. */
+.ppt [data-name="Text 0"] p { align-self:flex-start }
+.ppt [data-name^="Gap label"] p { align-self:center }
+.ppt [data-bullet] {white-space:normal}
+.ppt.page-02 [data-name="Key statement"] p,
+.ppt.page-03 [data-bullet]:last-child,
+.ppt.page-07 [data-name="Ontology level 5"] p,
+.ppt.page-10 [data-bullet]:first-child,
+.ppt.page-18 [data-name="Box: Medical knowledge"] p,
+.ppt.page-20 [data-name="Ablation and TimelyGPT"] p { text-wrap:balance }

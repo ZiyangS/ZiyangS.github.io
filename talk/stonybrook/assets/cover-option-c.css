@@ -1,0 +1,36 @@
+/* Option C on the 1280 × 720 canvas. Keep the deck's Arial font and white background. */
+.page-01 .sb-cover {
+  --ohio-green: #00694e;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 60% 40%;
+  color: #1f1f1f;
+}
+.sb-cover .sb-intro { padding: 164px 0 0 58px }
+.sb-cover h1.title {
+  font-size: 50px;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  font-weight: 700;
+  white-space: nowrap;
+  margin: 0 0 76px;
+}
+.sb-cover .green { color: var(--ohio-green) }
+.sb-cover .name { font-size: 30px; line-height: 36px; font-weight: 700; margin-bottom: 9px }
+.sb-cover .aff { font-size: 21px; line-height: 29px }
+.sb-cover img.university {
+  display: block;
+  width: 208px;
+  height: auto;
+  margin: 35px 0 0 -4px;
+  border: 0;
+  box-shadow: none;
+}
+.sb-cover .identity-motif { width: 466px; height: auto; margin-top: 177px; font-family: inherit }
+.identity-motif .line, .identity-motif .dark { stroke-width: 4; stroke-linecap: round }
+.identity-motif .line { stroke: #8d9891 }
+.identity-motif .dark { stroke: #0b7355 }
+.identity-motif .grey { fill: #f8f8f8; stroke: #8d9891; stroke-width: 4 }
+.identity-motif .text { fill: #686e6a }
+.identity-motif .text-dark { fill: var(--ohio-green) }
