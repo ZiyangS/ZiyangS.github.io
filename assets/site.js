@@ -12,7 +12,7 @@ function localNav() {
   const links = [
     ['Home','index.html'], ['News','index.html#news'], ['Awards','index.html#awards'],
     ['Publications','publications.html'], ['Teaching','teaching.html'],
-    ['Services','services.html'], ['CV','ZiyangSong_CV/ZiyangSong_CV.pdf']
+    ['Services','services.html'], ['Funding','funding/'], ['CV','ZiyangSong_CV/ZiyangSong_CV.pdf']
   ];
   const items = links.map(([label,url]) => '<li><a href="'+url+'">'+label+'</a></li>').join('');
   return '<nav class="site-nav" aria-label="Main"><div class="wrap nav-inner">' +

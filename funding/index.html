@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-calendar="research">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A calendar of research funding opportunities.">
+  <link rel="icon" href="data:,">
+  <title>Research Funding</title>
+  <link rel="stylesheet" href="calendar.css">
+  <script defer src="calendar.js"></script>
+</head>
+<body>
+  <main id="main" class="calendar">
+    <header class="calendar-header">
+      <div>
+        <h1>Research Funding</h1>
+        <p id="updated" class="updated"></p>
+      </div>
+      <a id="sources-link" href="#sources">Sources</a>
+    </header>
+    <div class="toolbar">
+      <nav id="categories" aria-label="Funding categories">
+        <button type="button" data-category="all" aria-pressed="true">All</button>
+        <button type="button" data-category="ohio" aria-pressed="false">Ohio</button>
+        <button type="button" data-category="federal" aria-pressed="false">Federal</button>
+        <button type="button" data-category="industry" aria-pressed="false">Industry</button>
+        <button type="button" data-category="foundation" aria-pressed="false">Foundation</button>
+        <button type="button" data-category="saved" aria-pressed="false">Saved</button>
+      </nav>
+      <div class="search-controls">
+        <label class="search"><span class="sr-only">Search funding</span><input type="search" id="query" placeholder="Search funding"></label>
+        <select id="view" aria-label="Filter opportunities">
+          <option value="all">All stages</option>
+          <option value="open">Open Only</option>
+          <option value="rolling">Rolling</option>
+          <option value="forecast">Forecast</option>
+        </select>
+        <label><span class="sr-only">Sort opportunities</span><select id="sort" aria-label="Sort opportunities">
+          <option value="relevance">Relevance</option>
+          <option value="newest">Recently Added</option>
+          <option value="date">Deadline</option>
+          <option value="difficulty">Difficulty</option>
+        </select></label>
+      </div>
+    </div>
+    <p id="message" class="message" role="alert" hidden></p>
+    <button type="button" id="retry" class="secondary" hidden>Retry</button>
+    <p id="results-text" class="sr-only" role="status"></p>
+    <div id="results" aria-busy="true">
+      <table aria-label="Research funding opportunities">
+        <colgroup><col class="program"><col class="terms"><col class="signal"><col class="competition"><col class="date"></colgroup>
+        <thead><tr><th scope="col">Funder &amp; Program</th><th scope="col">Terms</th><th scope="col" id="signal-label">Relevance</th><th scope="col">Difficulty</th><th scope="col">Deadline</th></tr></thead>
+        <tbody id="opportunities"></tbody>
+      </table>
+      <p id="empty" class="empty">Loading funding opportunities…</p>
+      <div class="pagination"><button type="button" id="more" class="secondary" hidden>Show more</button></div>
+    </div>
+    <footer id="sources">
+      Computing research funding, Zhiqian Chen, <a href="https://zhiqian.ai">https://zhiqian.ai</a>.
+      Adapted with Ohio sources, research topics, grouped competition estimates and independent official verification.
+      <a href="https://github.com/aquastar/computing-research-funding">Upstream data</a> ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </footer>
+  </main>
+</body>
+</html>
