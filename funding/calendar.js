@@ -61,7 +61,7 @@ function status(row) {
   const finals = row.deadlines.filter(step => step.kind === "application");
   if ((finals.length && finals.every(expired)) ||
       row.deadlines.some(step => step.kind !== "application" && expired(step))) return "Closed";
-  if (!row.valid_until || Date.parse(row.valid_until) <= state.now) return "Unverified";
+  if (!["open", "rolling"].includes(row.status) || !(Date.parse(row.valid_until) > state.now)) return "Unverified";
   return row.status === "rolling" ? "Rolling" : "Open";
 }
 
@@ -197,8 +197,16 @@ function appendDetails(container, row) {
   if (!container.firstChild) container.append(node("p", "Only the funder, title and official link have been found so far."));
 }
 
+function relevance(row) {
+  if (row.relevance_state === "excluded") return "Not a fit";
+  if (row.relevance_state && row.relevance_state !== "rated") return "—";
+  return Object.hasOwn(priority, row.relevance) ? row.relevance : "—";
+}
+
 function matchDetails(container, row) {
-  container.append(node("h3", row.topic || "Other research areas"));
+  const rating = relevance(row);
+  const pending = row.relevance_state === "review" ? "More information needed" : "Awaiting review";
+  container.append(node("h3", rating === "—" ? pending : rating === "Not a fit" ? rating : row.topic || rating));
   if (row.scope) container.append(node("p", row.scope));
   container.append(official("Official program", row.official_url));
 }
@@ -245,8 +253,8 @@ function rowElement(row) {
   term.append(node("span", [t.amount, t.type].filter(Boolean).join(" · ") || "—", "money"));
   if (t.qualifier) term.append(node("span", t.qualifier, "qualifier"));
   const statusCell = node("td");
-  const tone = { High: "high", Mid: "medium", Low: "low" }[row.relevance] || "unknown";
-  const rating = row.relevance || "—";
+  const rating = relevance(row);
+  const tone = { High: "high", Mid: "medium", Low: "low" }[rating] || "unknown";
   const match = node("button", rating, "match match-" + tone);
   match.type = "button";
   match.setAttribute("aria-label", "Relevance for " + row.title + " · " + rating);
@@ -318,7 +326,7 @@ function render() {
     if (state.category === "foundation" ? !foundation(row)
         : !["saved", "all"].includes(state.category) && category(row) !== state.category) return false;
     if (state.category !== "saved") {
-      if (!q.length && !row.relevance) return false;
+      if (state.category === "all" && !q.length && row.relevance_state === "excluded") return false;
       const mode = el("view").value;
       if (mode === "open" && !["Open", "Rolling"].includes(label)) return false;
       if (mode === "rolling" && label !== "Rolling") return false;
@@ -334,13 +342,14 @@ function render() {
   const dateKey = row => nextStep(row)?.date || "9999";
   const newest = (a, b) => (b.first_seen || "").localeCompare(a.first_seen || "");
   const byDate = (a, b) => dateKey(a).localeCompare(dateKey(b));
-  const byRelevance = (a, b) => (priority[a.relevance] ?? 3) - (priority[b.relevance] ?? 3)
+  const rank = row => row.relevance_state === "excluded" ? 4 : priority[relevance(row)] ?? 3;
+  const byRelevance = (a, b) => rank(a) - rank(b)
     || stagesOrder[status(a)] - stagesOrder[status(b)];
   matches.sort((a, b) =>
     (order === "date" ? byDate(a, b)
       : order === "difficulty" ? (competition[a.difficulty?.level] ?? 3) - (competition[b.difficulty?.level] ?? 3)
       : order === "newest" ? newest(a, b) : 0)
-    // Stable sort preserves the local topic ordering within each level and stage.
+    // Keep the snapshot order within each level and stage.
     || byRelevance(a, b));
   state.open = null;
   body.replaceChildren(...matches.slice(0, state.limit).flatMap(rowElement));
