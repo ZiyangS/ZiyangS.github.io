@@ -15,12 +15,12 @@ body { margin: 0; }
 [hidden] { display: none !important; }
 a { color: var(--green); text-underline-offset: .17em; }
 a:hover { text-decoration: underline; }
-button, input, select { color: inherit; font: inherit; }
+button, select { color: inherit; font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: wait; opacity: .65; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .calendar { width: min(1120px, calc(100% - 64px)); margin: 38px auto 0; }
-.calendar-header, .toolbar, .search-controls, nav { display: flex; align-items: center; gap: 10px; }
+.calendar-header, .toolbar, .controls, nav { display: flex; align-items: center; gap: 10px; }
 .calendar-header, .toolbar { justify-content: space-between; }
 h1 { margin: 0; color: var(--strong); font-size: clamp(1.8rem, 2.6vw, 2.5rem); letter-spacing: -.045em; line-height: 1.12; }
 .updated { min-height: 1.45em; margin: 8px 0 0; color: var(--muted); font-size: .84rem; }
@@ -30,8 +30,7 @@ nav { gap: 4px; flex-wrap: wrap; }
 nav button, .secondary { border: 1px solid transparent; border-radius: 5px; background: white; padding: 5px 10px; font-size: .86rem; }
 nav button:hover, .secondary:hover { background: var(--wash); }
 nav button[aria-pressed=true] { background: #e8f1e9; color: var(--strong); font-weight: 650; }
-.search-controls input, .search-controls select { min-height: 33px; background: white; border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; font-size: .86rem; }
-.search-controls input { width: 175px; }
+.controls select { min-height: 33px; background: white; border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; font-size: .86rem; }
 table { border-spacing: 0; table-layout: fixed; width: 100%; text-align: left; }
 col.program { width: 53%; }
 col.terms { width: 24%; }
@@ -47,15 +46,15 @@ tbody th { font-weight: 400; }
 .program-meta { align-items: center; min-height: 17px; }
 .program-caption { position: relative; }
 .program-caption .program-link { min-width: 0; }
-.info, .star, .match { background: transparent; border: 0; border-radius: 3px; padding: 0 3px; }
+.info, .star { background: transparent; border: 0; border-radius: 3px; padding: 0 3px; }
 .info { color: var(--muted); font-size: .72rem; }
-.info:hover, .match:hover { text-decoration: underline; }
+.info:hover { text-decoration: underline; }
 .star { color: #636f65; line-height: 1; margin-left: auto; font-size: 1.16rem; }
 .star[aria-pressed=true] { color: #855c08; }
 .status, .match { display: inline-block; border-radius: 3px; font-size: .78rem; font-weight: 600; line-height: 1.3; }
 .status { color: var(--muted); }
 .status-open, .status-rolling, .match-high { color: #206141; }
-.status-forecast, .match-medium { color: #795513; }
+.match-medium { color: #795513; }
 .status-closed, .match-low { color: #5b625e; }
 .match { background: var(--wash); padding: 4px 6px; }
 .money, .date-text { font-size: .86rem; font-weight: 600; }
@@ -66,16 +65,12 @@ tbody th { font-weight: 400; }
 .detail h3 { font-size: .9rem; margin: 10px 0 4px; }
 .message, .empty { margin: 0; padding: 24px 10px; color: var(--muted); }
 .message { color: #8a351f; padding: 9px 0; }
-.pagination { text-align: center; padding-top: 13px; }
 .secondary { border-color: var(--line); color: var(--green); }
 footer { margin: 26px 0 20px; color: var(--muted); font-size: .76rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 640px) {
   .calendar { width: calc(100% - 24px); margin-top: 21px; }
   .toolbar { flex-wrap: wrap; row-gap: 9px; }
-  .search-controls { width: 100%; }
-  .search-controls .search { flex: 1; min-width: 0; }
-  .search-controls input { width: 100%; }
   nav button { padding: 5px 8px; }
   col.program { width: 44%; }
   col.terms { width: 22%; }
@@ -90,7 +85,7 @@ footer { margin: 26px 0 20px; color: var(--muted); font-size: .76rem; }
   .star { min-width: 24px; min-height: 24px; }
 }
 
-/* Private calendar only. Keep the original frame, type scale and row spacing. */
+/* Five-column calendar. */
 [data-calendar=research] col.program { width: 48%; }
 [data-calendar=research] col.terms { width: 19%; }
 [data-calendar=research] col.signal { width: 10%; }
@@ -111,10 +106,8 @@ footer { margin: 26px 0 20px; color: var(--muted); font-size: .76rem; }
   [data-calendar=research] .calendar { width: calc(100% - 24px); }
   [data-calendar=research] nav { gap: 1px; }
   [data-calendar=research] nav button { padding: 5px 6px; font-size: .79rem; }
-  [data-calendar=research] .search-controls { gap: 5px; width: 100%; }
-  [data-calendar=research] .search { flex: 1; min-width: 0; }
-  [data-calendar=research] .search-controls input { width: 100%; }
-  [data-calendar=research] .search-controls select { padding-inline: 3px; max-width: 29vw; font-size: .77rem; }
+  [data-calendar=research] .controls { gap: 5px; width: 100%; }
+  [data-calendar=research] .controls select { padding-inline: 3px; font-size: .77rem; }
   [data-calendar=research] th, [data-calendar=research] td { padding-inline: 3px; }
   [data-calendar=research] col.program { width: 35%; }
   [data-calendar=research] col.terms { width: 17%; }

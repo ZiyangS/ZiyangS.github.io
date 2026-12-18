@@ -27,13 +27,11 @@
         <button type="button" data-category="foundation" aria-pressed="false">Foundation</button>
         <button type="button" data-category="saved" aria-pressed="false">Saved</button>
       </nav>
-      <div class="search-controls">
-        <label class="search"><span class="sr-only">Search funding</span><input type="search" id="query" placeholder="Search funding"></label>
+      <div class="controls">
         <select id="view" aria-label="Filter opportunities">
           <option value="all">All stages</option>
           <option value="open">Open Only</option>
           <option value="rolling">Rolling</option>
-          <option value="forecast">Forecast</option>
         </select>
         <label><span class="sr-only">Sort opportunities</span><select id="sort" aria-label="Sort opportunities">
           <option value="relevance">Relevance</option>
@@ -53,7 +51,6 @@
         <tbody id="opportunities"></tbody>
       </table>
       <p id="empty" class="empty">Loading funding opportunities…</p>
-      <div class="pagination"><button type="button" id="more" class="secondary" hidden>Show more</button></div>
     </div>
     <footer id="sources">
       Computing research funding, Zhiqian Chen, <a href="https://zhiqian.ai">https://zhiqian.ai</a>.

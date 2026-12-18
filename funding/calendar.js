@@ -2,7 +2,7 @@
 
 const el = id => document.getElementById(id);
 const body = el("opportunities");
-const state = { rows: [], sources: new Map(), category: "all", limit: 40, ready: false, checked: null, open: null };
+const state = { rows: [], sources: new Map(), category: "all", ready: false, checked: null, open: null };
 const updateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York" });
 const types = {
   research_grant: "Research", fellowship: "Fellowship", challenge: "Challenge", compute_credit: "Compute",
@@ -13,7 +13,7 @@ const fullDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeri
 const bookmarks = "research-funding:saved:v1";
 const priority = { High: 0, Mid: 1, Low: 2 };
 const competition = { Low: 0, Mid: 1, High: 2 };
-const stagesOrder = { Open: 0, Rolling: 0, Forecast: 1, Unverified: 2, Closed: 3 };
+const stagesOrder = { Open: 0, Rolling: 0, "": 1, Unverified: 2, Closed: 3 };
 const todayInOhio = new Intl.DateTimeFormat("sv-SE", {
   year: "numeric", month: "2-digit", day: "2-digit", timeZone: "America/New_York",
 });
@@ -56,7 +56,7 @@ function official(text, raw, className = "") {
 
 function status(row) {
   if (["closed", "withdrawn"].includes(row.status)) return "Closed";
-  if (row.status === "forecast") return "Forecast";
+  if (row.status === "forecast") return "";
   const expired = step => Date.parse(step.until) <= state.now;
   const finals = row.deadlines.filter(step => step.kind === "application");
   if ((finals.length && finals.every(expired)) ||
@@ -66,8 +66,7 @@ function status(row) {
 }
 
 function nextStep(row) {
-  const label = status(row);
-  if (label === "Closed" || label === "Unverified") return null;
+  if (!["Open", "Rolling"].includes(status(row))) return null;
   return row.deadlines.find(step => Date.parse(step.until) > state.now);
 }
 
@@ -99,6 +98,26 @@ function cash(value, currency) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: code, notation: "compact", maximumFractionDigits: 1 }).format(value);
 }
 
+const pageLabels = {
+  loi: "LOI", concept_paper: "concept paper", preapplication: "pre-application",
+  proposal: "proposal", project_description: "project description",
+  research_strategy: "research strategy", narrative: "narrative"
+};
+
+function pageLimits(row) {
+  const limits = [];
+  for (const [key, label] of Object.entries(pageLabels)) {
+    const count = row.page_limits?.[key];
+    if (Number.isInteger(count) && count > 0) limits.push(count + "-page " + label);
+  }
+  // Older calendars only supplied free-text requirements.
+  if (!row.page_limits && ["Open", "Rolling"].includes(status(row))) {
+    const pages = (row.proposal_requirements || "").match(/\b(\d{1,2})[- ]pages? (LOI|letter of intent|concept (?:note|paper)|proposal|pre-proposal)\b/i);
+    if (pages) limits.push(pages[1] + "-page " + (/letter of intent/i.test(pages[2]) ? "LOI" : pages[2]));
+  }
+  return limits.join(" · ");
+}
+
 function terms(row) {
   const verified = ["Open", "Rolling"].includes(status(row));
   const credit = row.amount_basis === "cloud_credit" && Number.isFinite(row.credit_amount);
@@ -109,14 +128,13 @@ function terms(row) {
   else if (lower && !upper) amount = "From " + lower;
   const pattern = /(?:\bseed\b|\bpilot\b)/i;
   const type = row.opportunity_type === "research_grant" && pattern.test(row.title) ? "Seed / pilot" : types[row.opportunity_type];
-  const limits = [];
+  const pages = pageLimits(row);
+  const limits = pages ? [pages] : [];
   if (verified) {
     if (row.nomination || row.deadlines.some(d => d.kind === "nomination")) limits.push("Nomination");
     if (row.cost_share === true) limits.push("Cost share");
     if (row.university_eligibility === "restricted") limits.push("Restricted lead");
-    const pages = (row.proposal_requirements || "").match(/\b(\d{1,2})[- ]pages? (LOI|letter of intent|concept (?:note|paper)|proposal|pre-proposal)\b/i);
-    if (pages) limits.push(pages[1] + "-page " + (/letter of intent/i.test(pages[2]) ? "LOI" : pages[2]));
-    else if (nextStep(row)?.kind === "loi") limits.push("LOI required");
+    if (nextStep(row)?.kind === "loi" && !/LOI/i.test(pages)) limits.unshift("LOI required");
   }
   return { amount, type: type === "Opportunity" ? "" : type, qualifier: limits.join(" · ") };
 }
@@ -148,12 +166,17 @@ async function load() {
   try {
     const response = await json("calendar.json");
     if (response.version !== 1 || !Array.isArray(response.rows)) throw Error("Unsupported calendar format.");
-    state.rows = response.rows;
+    state.rows = response.rows.filter(row => row.relevance_state !== "excluded");
+    for (const row of state.rows) {
+      // Keep unpublished rounds visible without showing tentative dates in the table or details.
+      row.deadlines = row.status === "forecast" ? [] : row.deadlines.filter(step => step.date_kind === "official");
+    }
     refreshSaved();
     state.sources = new Map(response.sources.map(source => [source.source_id, source]));
     state.checked = response.checked_at;
     state.ready = true;
     render();
+    if (location.hash === "#sources") el("sources").scrollIntoView();
   } catch (error) {
     showError(error);
     el("empty").textContent = "Funding data is unavailable.";
@@ -166,6 +189,7 @@ async function load() {
 
 function appendDetails(container, row) {
   const fields = [["Research scope", row.scope], ["Eligibility", row.eligibility_text],
+    ["Award duration", row.duration], ["Page limits", pageLimits(row)],
     ["Application requirements", row.proposal_requirements]];
   for (const [label, text] of fields) {
     if (text) container.append(node("h3", label), node("p", text));
@@ -173,8 +197,7 @@ function appendDetails(container, row) {
   if (row.deadlines.length) {
     const list = node("ul");
     for (const step of row.deadlines) {
-      const caption = [step.new ? "New" : stages[step.kind], step.date_kind === "estimated" ? "Expected" : "",
-        step.date, step.time, step.timezone].filter(Boolean).join(" · ");
+      const caption = [step.new ? "New" : stages[step.kind], step.date, step.time, step.timezone].filter(Boolean).join(" · ");
       const item = node("li");
       item.append(official(caption, step.source_url));
       list.append(item);
@@ -198,17 +221,8 @@ function appendDetails(container, row) {
 }
 
 function relevance(row) {
-  if (row.relevance_state === "excluded") return "Not a fit";
   if (row.relevance_state && row.relevance_state !== "rated") return "—";
   return Object.hasOwn(priority, row.relevance) ? row.relevance : "—";
-}
-
-function matchDetails(container, row) {
-  const rating = relevance(row);
-  const pending = row.relevance_state === "review" ? "More information needed" : "Awaiting review";
-  container.append(node("h3", rating === "—" ? pending : rating === "Not a fit" ? rating : row.topic || rating));
-  if (row.scope) container.append(node("p", row.scope));
-  container.append(official("Official program", row.official_url));
 }
 
 function rowElement(row) {
@@ -218,7 +232,7 @@ function rowElement(row) {
   const meta = node("div", "", "program-meta");
   meta.append(node("span", row.sponsor, "funder"));
   const label = status(row);
-  meta.append(node("span", label, "status status-" + label.toLowerCase()));
+  if (label) meta.append(node("span", label, "status status-" + label.toLowerCase()));
   const star = node("button", row.saved ? "★" : "☆", "star");
   star.type = "button";
   star.setAttribute("aria-label", "Save " + row.title);
@@ -250,22 +264,19 @@ function rowElement(row) {
 
   const t = terms(row);
   const term = node("td");
-  term.append(node("span", [t.amount, t.type].filter(Boolean).join(" · ") || "—", "money"));
+  term.append(node("span", [t.amount, t.type, row.duration].filter(Boolean).join(" · ") || "—", "money"));
   if (t.qualifier) term.append(node("span", t.qualifier, "qualifier"));
   const statusCell = node("td");
   const rating = relevance(row);
   const tone = { High: "high", Mid: "medium", Low: "low" }[rating] || "unknown";
-  const match = node("button", rating, "match match-" + tone);
-  match.type = "button";
-  match.setAttribute("aria-label", "Relevance for " + row.title + " · " + rating);
-  statusCell.append(match);
+  statusCell.append(node("span", rating, "match match-" + tone));
   tr.append(header, term, statusCell);
   const cell = node("td");
   if (row.difficulty) {
     const explain = node("button", row.difficulty.level, "difficulty");
     explain.type = "button";
     const help = node("span", row.difficulty.estimated
-      ? "Competition estimate for this call, based on the funding program type in the upstream data."
+      ? "Estimated competition based on available program evidence."
       : "Based on the published success rate for this call.", "hint");
     help.id = "basis-" + row.cycle_id;
     help.setAttribute("role", "tooltip");
@@ -281,68 +292,49 @@ function rowElement(row) {
   const step = nextStep(row);
   if (step) {
     const when = new Date(step.date + "T00:00:00Z");
-    const days = Math.round((when - Date.parse(todayInOhio.format(state.now))) / 86400000);
-    const expected = label === "Forecast" || step.date_kind !== "official";
     const stage = step.new ? "New" : stages[step.kind];
-    const countdown = days <= 0 ? "Today" : days === 1 ? "1 day" : days + " days";
     date.append(node("span", fullDate.format(when), "date-text"),
-      node("span", expected ? "Expected · " + stage : stage + " · " + countdown, "secondary-term"));
-  } else date.append(node("span", ["Rolling", "Forecast"].includes(label) ? label : "—", "date-text"));
+      node("span", stage, "secondary-term"));
+  } else date.append(node("span", label === "Rolling" ? label : "—", "date-text"));
   tr.append(date);
-  const detailRow = node("tr", "", "detail");
-  detailRow.hidden = true;
-  const detailCell = node("td");
-  detailCell.colSpan = 5;
-  detailRow.append(detailCell);
-  const expand = (button, content) => {
-    button.setAttribute("aria-expanded", "false");
-    button.onclick = () => {
-      const existing = state.open?.button === button;
-      if (state.open) {
-        state.open.panel.hidden = true;
-        state.open.button.setAttribute("aria-expanded", "false");
-        state.open = null;
-      }
-      if (existing) return;
-      detailCell.replaceChildren();
-      content(detailCell, row);
-      detailRow.hidden = false;
-      button.setAttribute("aria-expanded", "true");
-      state.open = { button, panel: detailRow };
-    };
+  info.setAttribute("aria-expanded", "false");
+  info.onclick = () => {
+    const existing = state.open?.button === info;
+    if (state.open) {
+      state.open.panel.remove();
+      state.open.button.setAttribute("aria-expanded", "false");
+      state.open = null;
+    }
+    if (existing) return;
+    const panel = node("tr", "", "detail");
+    const detailCell = node("td");
+    detailCell.colSpan = 5;
+    appendDetails(detailCell, row);
+    panel.append(detailCell);
+    tr.after(panel);
+    info.setAttribute("aria-expanded", "true");
+    state.open = { button: info, panel };
   };
-  expand(info, appendDetails);
-  expand(match, matchDetails);
-  return [tr, detailRow];
+  return tr;
 }
 
 function render() {
   state.now = Date.now();
-  const words = text => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const q = words(el("query").value);
+  const mode = el("view").value;
   const matches = state.rows.filter(row => {
+    if (state.category === "saved") return row.saved;
     const label = status(row);
-    if (state.category === "saved" ? !row.saved : label === "Closed") return false;
-    if (state.category === "foundation" ? !foundation(row)
-        : !["saved", "all"].includes(state.category) && category(row) !== state.category) return false;
-    if (state.category !== "saved") {
-      if (state.category === "all" && !q.length && row.relevance_state === "excluded") return false;
-      const mode = el("view").value;
-      if (mode === "open" && !["Open", "Rolling"].includes(label)) return false;
-      if (mode === "rolling" && label !== "Rolling") return false;
-      if (mode === "forecast" && label !== "Forecast") return false;
-    }
-    if (!q.length) return true;
-    const acronym = /national science foundation/i.test(row.sponsor) ? "NSF"
-      : /national institutes of health/i.test(row.sponsor) ? "NIH" : "";
-    const text = words([row.sponsor, row.title, row.announcement_number, row.scope, row.topic, acronym].join(" "));
-    return q.every(token => text.some(word => word.startsWith(token)));
+    if (label === "Closed") return false;
+    if (mode === "open" && !["Open", "Rolling"].includes(label)) return false;
+    if (mode === "rolling" && label !== "Rolling") return false;
+    if (state.category === "foundation") return foundation(row);
+    return state.category === "all" || category(row) === state.category;
   });
   const order = el("sort").value;
   const dateKey = row => nextStep(row)?.date || "9999";
   const newest = (a, b) => (b.first_seen || "").localeCompare(a.first_seen || "");
   const byDate = (a, b) => dateKey(a).localeCompare(dateKey(b));
-  const rank = row => row.relevance_state === "excluded" ? 4 : priority[relevance(row)] ?? 3;
+  const rank = row => priority[relevance(row)] ?? 3;
   const byRelevance = (a, b) => rank(a) - rank(b)
     || stagesOrder[status(a)] - stagesOrder[status(b)];
   matches.sort((a, b) =>
@@ -352,10 +344,9 @@ function render() {
     // Keep the snapshot order within each level and stage.
     || byRelevance(a, b));
   state.open = null;
-  body.replaceChildren(...matches.slice(0, state.limit).flatMap(rowElement));
+  body.replaceChildren(...matches.map(rowElement));
   el("empty").hidden = matches.length > 0;
-  el("empty").textContent = state.category === "saved" && !q.length ? "No saved opportunities yet." : "No opportunities match your search.";
-  el("more").hidden = matches.length <= state.limit;
+  el("empty").textContent = state.category === "saved" ? "No saved opportunities yet." : "No opportunities match these filters.";
   el("results-text").textContent = matches.length + (matches.length === 1 ? " result" : " results");
   el("updated").textContent = (state.checked ? "Updated " + updateFormat.format(new Date(state.checked)) + " · " : "")
     + el("results-text").textContent;
@@ -365,17 +356,13 @@ function selectCategory() {
   const current = [...document.querySelectorAll("[data-category]")].find(button => "#" + button.dataset.category === location.hash);
   state.category = current?.dataset.category || "all";
   el("view").disabled = state.category === "saved";
-  state.limit = 40;
   for (const peer of document.querySelectorAll("[data-category]")) {
     peer.setAttribute("aria-pressed", String(peer.dataset.category === state.category));
   }
   if (state.ready) render();
 }
 for (const button of document.querySelectorAll("[data-category]")) {
-  button.onclick = () => {
-    if (button.dataset.category === "saved" || state.category === "saved") el("query").value = "";
-    location.hash = button.dataset.category;
-  };
+  button.onclick = () => { location.hash = button.dataset.category; };
 }
 window.addEventListener("hashchange", () => {
   if (location.hash !== "#sources") selectCategory();
@@ -390,10 +377,8 @@ document.addEventListener("visibilitychange", () => {
   if (state.ready && !document.hidden && todayInOhio.format(state.now) !== todayInOhio.format(Date.now())) render();
 });
 selectCategory();
-for (const id of ["query", "sort", "view"]) el(id).addEventListener("input", () => {
-  state.limit = 40;
+for (const id of ["sort", "view"]) el(id).addEventListener("input", () => {
   if (state.ready) render();
 });
-el("more").onclick = () => { state.limit += 40; render(); };
 el("retry").onclick = load;
 load();
